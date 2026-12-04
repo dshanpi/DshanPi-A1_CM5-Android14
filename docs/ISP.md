@@ -21,7 +21,25 @@ SHA256: 01ae49666c6e55aca4f412f2ae9fe96158a610e60c401bfafd4f373471cb4856
 
 Buildroot 源码目录、构建目录与 target/etc/iqfiles 三份文件哈希一致。Android 目的路径为 `external/camera_engine_rkaiq/iqfiles/isp39/`，保留 Buildroot 原文件内容。逐字段 JSON 比较显示，与此前 Android IQ 的参数完全相同，仅文本编码换行/格式不同，因此本次导入本身不能解释或修复黑图。
 
-Buildroot 的 `algos/ae/Android.bp` 引用了未提供的 AE `.cpp` 文件；可见目录中是头文件和 Linux/glibc 静态库。将 Linux `librkaiq.so` 或这些算法库直接替换 Android 版本并不可用。当前提交保留 Android RKAIQ 引擎和 Android Camera HAL，尚未完成 Buildroot 引擎的 Android 重编译移植。后续完整切换需要该版本的可编译算法源码或匹配的 Android/Bionic 算法库，以及 HAL/API 和内核接口验证。
+Buildroot 的 `algos/ae/Android.bp` 引用了未提供的 AE `.cpp` 文件；其 RK3576 CMake 配置实际使用 C 实现和预编译算法库。不能直接用 Linux `librkaiq.so` 替换 Android 版本。当前提交保留 Android RKAIQ 引擎和 Android Camera HAL，尚未完成 Buildroot 引擎的 Android 重编译移植。
+
+进一步检查 AE/AWB 的 AArch64 静态库：扣除库内部定义后，外部依赖主要是 RKAIQ 自有函数和普通 C 数学、内存、文件接口；Android libc 提供其中的 `fopen64` 等接口。这使重新链接成为待验证的方向，但符号存在不等于完整 ABI 兼容。仍需验证 Bionic 编译/链接、结构布局、HAL API 与运行行为；若静态库不能复用，需要匹配版本的算法源码或 Android 库。
+
+## ISP39 内核接口检查
+
+使用 AArch64 编译器编译四套真实头文件并读取目标文件常量，得到以下布局（字节）：
+
+| 项目 | Buildroot 6.1.75 内核与配套 RKAIQ | Android 6.1.141 内核与当前 RKAIQ |
+|---|---:|---:|
+| `isp39_isp_params_cfg` 大小 | 13731 | 13827 |
+| `rkisp39_stat_buffer` 大小 | 13558 | 13562 |
+| 统计 `meas_type` 偏移 | 13546 | 13550 |
+| 统计 `frame_id` 偏移 | 13550 | 13554 |
+| 统计 `params_id` 偏移 | 13554 | 13558 |
+
+Android 参数尾部增加 `sensor_exposure_cfg`，统计结构增加 `buf_bay3d_iir_index`。两套 SDK 各自的引擎与内核在上述检查项上匹配，但 Buildroot 引擎与 Android 内核不匹配。因此，移植时必须适配新参数大小及统计偏移，不能只替换库。当前 Android 引擎的这些布局已与内核匹配，此发现**不是当前黑图根因已定位的证明**。
+
+工具 `tools/camera/check-isp-uapi.py` 可复核这些布局；它只做编译和常量提取，不访问摄像头，也不证明全部 ABI 或画面功能正常。
 
 ## 当前摄像头状态
 
