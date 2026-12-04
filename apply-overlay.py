@@ -32,7 +32,7 @@ for entry in manifest['files']:
     current = digest(target) if target.is_file() else None
     if current == entry['sha256']:
         continue
-    if current != entry['baseline_sha256']:
+    if current not in [entry['baseline_sha256']] + entry.get('previous_sha256', []):
         errors.append(relative)
     else:
         pending.append((source, target, entry))

@@ -19,3 +19,13 @@ BOARD_PROXIMITY_SENSOR_SUPPORT := false
 BOARD_LIGHT_SENSOR_SUPPORT := false
 BOARD_GSENSOR_MXC6655XA_SUPPORT := false
 BOARD_SEPOLICY_DIRS += $(TARGET_DEVICE_DIR)/sepolicy
+
+# Keep the Buildroot engine and matching bridge paired. Bootstrap only builds
+# the original Android dependencies used by the Bionic cross-build.
+SOONG_CONFIG_NAMESPACES += cm5
+SOONG_CONFIG_cm5 += buildroot_isp
+ifeq ($(CM5_ISP_BOOTSTRAP),true)
+SOONG_CONFIG_cm5_buildroot_isp := false
+else
+SOONG_CONFIG_cm5_buildroot_isp := true
+endif

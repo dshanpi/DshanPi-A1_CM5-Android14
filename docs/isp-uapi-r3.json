@@ -1,0 +1,61 @@
+{
+  "scope": "AArch64 packed UAPI layout only; not camera functionality or full ABI compatibility",
+  "layouts": {
+    "android_kernel": {
+      "params_size": 13827,
+      "params_meas_offset": 28,
+      "params_others_offset": 1591,
+      "stat_size": 13550,
+      "stat_buffer_size": 13562,
+      "stat_meas_type_offset": 13550,
+      "stat_frame_id_offset": 13554,
+      "stat_params_id_offset": 13558,
+      "mesh_buffer_count": 3,
+      "mesh_info_size": 36,
+      "mesh_head_size": 12,
+      "get_mesh_info_ioctl": 3223606984,
+      "set_mesh_size_ioctl": 1075336905,
+      "sensor_hdr_size": 340,
+      "get_sensor_hdr_ioctl": 2169788100,
+      "set_sensor_hdr_ioctl": 1096046277
+    },
+    "android_rkaiq": {
+      "params_size": 13827,
+      "params_meas_offset": 28,
+      "params_others_offset": 1591,
+      "stat_size": 13550,
+      "stat_buffer_size": 13562,
+      "stat_meas_type_offset": 13550,
+      "stat_frame_id_offset": 13554,
+      "stat_params_id_offset": 13558,
+      "mesh_buffer_count": 3,
+      "mesh_info_size": 36,
+      "mesh_head_size": 12,
+      "get_mesh_info_ioctl": 3223606984,
+      "set_mesh_size_ioctl": 1075336905,
+      "sensor_hdr_size": 340,
+      "get_sensor_hdr_ioctl": 2169788100,
+      "set_sensor_hdr_ioctl": 1096046277
+    },
+    "ported_rkaiq": {
+      "params_size": 13827,
+      "params_meas_offset": 28,
+      "params_others_offset": 1591,
+      "stat_size": 13550,
+      "stat_buffer_size": 13562,
+      "stat_meas_type_offset": 13550,
+      "stat_frame_id_offset": 13554,
+      "stat_params_id_offset": 13558,
+      "mesh_buffer_count": 3,
+      "mesh_info_size": 36,
+      "mesh_head_size": 12,
+      "get_mesh_info_ioctl": 3223606984,
+      "set_mesh_size_ioctl": 1075336905,
+      "sensor_hdr_size": 340,
+      "get_sensor_hdr_ioctl": 2169788100,
+      "set_sensor_hdr_ioctl": 1096046277
+    }
+  },
+  "android_local_layout_match": true,
+  "ported_rkaiq_matches_android_kernel": true
+}

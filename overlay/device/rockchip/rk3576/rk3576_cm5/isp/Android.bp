@@ -1,0 +1,26 @@
+// The engine and HAL bridge are built together by tools/isp/build-isp.sh.
+// Only CM5 selects this prebuilt; bootstrap and other products use SDK RKAIQ.
+soong_config_module_type {
+    name: "cm5_isp_prebuilt",
+    module_type: "cc_prebuilt_library_shared",
+    config_namespace: "cm5",
+    bool_variables: ["buildroot_isp"],
+    properties: ["enabled", "srcs"],
+}
+
+cm5_isp_prebuilt {
+    name: "librkaiq",
+    vendor: true,
+    prefer: true,
+    compile_multilib: "64",
+    stl: "none",
+    strip: { none: true },
+    shared_libs: ["libutils", "libcutils", "liblog"],
+    soong_config_variables: {
+        buildroot_isp: {
+            enabled: true,
+            srcs: ["lib64/librkaiq.so"],
+            conditions_default: { enabled: false },
+        },
+    },
+}

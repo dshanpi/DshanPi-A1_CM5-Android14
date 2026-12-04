@@ -124,6 +124,14 @@ if a.installed_root:
         identical(f'installed {module.name}', module, root / 'vendor_dlkm/lib/modules' / module.name)
     for library in ('libbt-vendor-aic.so', 'libwifi-hal-aic.so'):
         record(f'installed {library}', (root / 'vendor/lib64' / library).is_file(), True)
+    if (product / 'isp/Android.bp').is_file():
+        isp_manifest = json.loads((product / 'isp/build-manifest.json').read_text())
+        record('ISP source revision', isp_manifest['source_revision'], '357a6f0ef66ff2ff0dbada5eca9bbf608e19e499')
+        record('ISP target runtime', isp_manifest['target'], 'aarch64-linux-android34')
+        for library in ('librkaiq.so', 'librkisp.so'):
+            identical(f'installed Buildroot ISP {library}', product / 'isp/lib64' / library, root / 'vendor/lib64' / library)
+            record(f'ISP manifest {library}', hashlib.sha256((root / 'vendor/lib64' / library).read_bytes()).hexdigest(),
+                   isp_manifest['libraries'][library]['sha256'])
     firmware = sorted(x for x in (a.sdk / 'hardware/aic/firmware/aicsdio').rglob('*') if x.is_file())
     assert firmware, 'No AIC SDIO firmware sources found'
     for source in firmware:

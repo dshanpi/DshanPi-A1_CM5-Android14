@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-04T10:05:16.514358+00:00",
+  "generated_utc": "2026-12-04T11:07:41.807722+00:00",
   "product": "rk3576_cm5-userdebug",
   "sdk_baselines": {
     "kernel-6.1": "f86c4ed133aa76c46110bfba546107b79577a2be",
@@ -118,8 +118,11 @@
     {
       "path": "device/rockchip/rk3576/rk3576_cm5/BoardConfig.mk",
       "mode": 436,
-      "sha256": "58fe22b31d5e9a73cc68d0356f8e23996006d798683868c203805f057a3cdb45",
-      "baseline_sha256": null
+      "sha256": "6b5e9a8e6df6d46807c95f6045188848bbcf39e5d750a74155924b88bd26cab9",
+      "baseline_sha256": null,
+      "previous_sha256": [
+        "58fe22b31d5e9a73cc68d0356f8e23996006d798683868c203805f057a3cdb45"
+      ]
     },
     {
       "path": "device/rockchip/rk3576/rk3576_cm5/bt_vendor.conf",
@@ -282,6 +285,18 @@
       "mode": 420,
       "sha256": "65112782b7a1fd0c112bac467ccb6818e64a9a4ba22eee9081a381bf7d7258cb",
       "baseline_sha256": "6cd7067bba9f09239aff0c919ef6085d41bb3db96591360a386d267954512808"
+    },
+    {
+      "path": "device/rockchip/rk3576/rk3576_cm5/isp/Android.bp",
+      "mode": 420,
+      "sha256": "d4eb48f953cd9254894905c79cb1230a5b6a0948dabdc0f5ec37fb3608db2d28",
+      "baseline_sha256": null
+    },
+    {
+      "path": "external/camera_engine_rkaiq/hal_interface2.0/interface/Android.mk",
+      "mode": 420,
+      "sha256": "50da62a2ba35521d85ba96deef5ad301fac56cfd34413782eec62de8e78d378b",
+      "baseline_sha256": "3041564075000614b6c61ef6a6890ffe7b45577ca324db61ffc7dbb554d0bed7"
     }
   ]
 }

@@ -2600,7 +2600,7 @@
 +COMMON_LUNCH_CHOICES := rk3576_cm5-userdebug rk3576_cm5-user
 --- /dev/null
 +++ b/device/rockchip/rk3576/rk3576_cm5/BoardConfig.mk
-@@ -0,0 +1,21 @@
+@@ -0,0 +1,31 @@
 +# DshanPi A1 CM5 Android 14
 +BUILD_WITH_GO_OPT := false
 +BOARD_BUILD_GKI := false
@@ -2622,6 +2622,16 @@
 +BOARD_LIGHT_SENSOR_SUPPORT := false
 +BOARD_GSENSOR_MXC6655XA_SUPPORT := false
 +BOARD_SEPOLICY_DIRS += $(TARGET_DEVICE_DIR)/sepolicy
++
++# Keep the Buildroot engine and matching bridge paired. Bootstrap only builds
++# the original Android dependencies used by the Bionic cross-build.
++SOONG_CONFIG_NAMESPACES += cm5
++SOONG_CONFIG_cm5 += buildroot_isp
++ifeq ($(CM5_ISP_BOOTSTRAP),true)
++SOONG_CONFIG_cm5_buildroot_isp := false
++else
++SOONG_CONFIG_cm5_buildroot_isp := true
++endif
 --- /dev/null
 +++ b/device/rockchip/rk3576/rk3576_cm5/bt_vendor.conf
 @@ -0,0 +1,3 @@
@@ -2877,9 +2887,9 @@
 +        </Sensor_info_RKISP1>
 +    </Profiles>
 +</CameraSettings>
-Binary file device/rockchip/rk3576/rk3576_cm5/config.cfg: see source-manifest.json and overlay/.
-Binary file device/rockchip/rk3576/rk3576_cm5/config.cfg_ab: see source-manifest.json and overlay/.
-Binary file device/rockchip/rk3576/rk3576_cm5/config.cfg_ab_gki: see source-manifest.json and overlay/.
+Binary overlay: device/rockchip/rk3576/rk3576_cm5/config.cfg SHA256 9c13ad760d66367d3d106d094903dde97cfcf2fd7b3b63638ccd4c092d1374cd
+Binary overlay: device/rockchip/rk3576/rk3576_cm5/config.cfg_ab SHA256 7e4f629f40e3500be3873c64b1eaf9efab7e0f1cc4ba3de29a3613b03caa6ae8
+Binary overlay: device/rockchip/rk3576/rk3576_cm5/config.cfg_ab_gki SHA256 d400fbfc68de33e04573aa119d135a7b4534a1991bfc56d331b64ec80504ef26
 --- /dev/null
 +++ b/device/rockchip/rk3576/rk3576_cm5/desktop/Android.mk
 @@ -0,0 +1,16 @@
@@ -3576,7 +3586,7 @@ Binary file device/rockchip/rk3576/rk3576_cm5/config.cfg_ab_gki: see source-mani
 +the library.  If this is what you want to do, use the GNU Lesser General
 +Public License instead of this License.  But first, please read
 +<https://www.gnu.org/licenses/why-not-lgpl.html>.
-Binary file device/rockchip/rk3576/rk3576_cm5/desktop/SmartDock-1.15.0.apk: see source-manifest.json and overlay/.
+Binary overlay: device/rockchip/rk3576/rk3576_cm5/desktop/SmartDock-1.15.0.apk SHA256 c7c3231431fac5120012d269cfbdff80a28a38230a6980b0f9b5157a8e8b02ea
 --- /dev/null
 +++ b/device/rockchip/rk3576/rk3576_cm5/desktop/cm5-desktop-init.sh
 @@ -0,0 +1,72 @@
@@ -17756,3 +17766,60 @@ Binary file device/rockchip/rk3576/rk3576_cm5/desktop/SmartDock-1.15.0.apk: see 
 -external/wifi_driver/ea6621q/drivers/skwifi/skw.ko
 +external/wifi_driver/aic8800/aic8800_fdrv/aic8800_fdrv.ko
 +kernel-6.1/drivers/net/wireless/rockchip_wlan/rkwifi/bcmdhd/bcmdhd.ko
+--- /dev/null
++++ b/device/rockchip/rk3576/rk3576_cm5/isp/Android.bp
+@@ -0,0 +1,26 @@
++// The engine and HAL bridge are built together by tools/isp/build-isp.sh.
++// Only CM5 selects this prebuilt; bootstrap and other products use SDK RKAIQ.
++soong_config_module_type {
++    name: "cm5_isp_prebuilt",
++    module_type: "cc_prebuilt_library_shared",
++    config_namespace: "cm5",
++    bool_variables: ["buildroot_isp"],
++    properties: ["enabled", "srcs"],
++}
++
++cm5_isp_prebuilt {
++    name: "librkaiq",
++    vendor: true,
++    prefer: true,
++    compile_multilib: "64",
++    stl: "none",
++    strip: { none: true },
++    shared_libs: ["libutils", "libcutils", "liblog"],
++    soong_config_variables: {
++        buildroot_isp: {
++            enabled: true,
++            srcs: ["lib64/librkaiq.so"],
++            conditions_default: { enabled: false },
++        },
++    },
++}
+--- a/external/camera_engine_rkaiq/hal_interface2.0/interface/Android.mk
++++ b/external/camera_engine_rkaiq/hal_interface2.0/interface/Android.mk
+@@ -28,6 +28,19 @@
+ 
+ LOCAL_PATH:= $(call my-dir)
+ MY_LOCAL_PATH =${LOCAL_PATH}
++ifeq ($(SOONG_CONFIG_cm5_buildroot_isp),true)
++include $(CLEAR_VARS)
++LOCAL_MODULE := librkisp
++LOCAL_MODULE_CLASS := SHARED_LIBRARIES
++LOCAL_MODULE_SUFFIX := .so
++LOCAL_VENDOR_MODULE := true
++LOCAL_MULTILIB := 64
++LOCAL_PREBUILT_MODULE_FILE := device/rockchip/rk3576/rk3576_cm5/isp/lib64/librkisp.so
++LOCAL_SHARED_LIBRARIES := librkaiq libutils libcutils liblog libcamera_metadata libc++ libc libm libdl
++LOCAL_EXPORT_C_INCLUDE_DIRS := $(LOCAL_PATH)/include_aiq
++LOCAL_STRIP_MODULE := false
++include $(BUILD_PREBUILT)
++else
+ include $(CLEAR_VARS)
+ 
+ LOCAL_SRC_FILES +=\
+@@ -155,3 +168,5 @@
+ LOCAL_HEADER_LIBRARIES += \
+     librkcamera_include_headers
+ include $(BUILD_SHARED_LIBRARY)
++
++endif # CM5 Buildroot ISP bridge

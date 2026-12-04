@@ -4,3 +4,5 @@
 *.py text eol=lf
 *.apk -diff
 *.tar.gz -diff
+# Unified diffs contain a single space on blank context lines.
+*.patch -whitespace

@@ -8,7 +8,7 @@ RK3576 CM5 核心板与官方底板的 Android 14 适配层，构建目标为 `r
 
 - r0 整包已通过官方 RKDevTool 3.32「升级固件」刷入并启动 Android。
 - 当前源码加入 GT911 复位极性修正、Smart Dock 1.15.0、首次启动桌面设置、自由窗口支持和显示器 EDID 模式选择。
-- 摄像头 IQ 已从用户的 Buildroot SDK 实际取回，参数与此前 Android 配置一致。黑屏问题尚未修复；没有把 Linux ISP 二进制直接放入 Android。
+- Buildroot RKAIQ 已重新编译为 Android/Bionic 库，并配套重编译相机桥接库。m00 OV13850 的系统相机预览、4096×3072 拍照与返回预览已通过临时加载实测；新整包冷启动及其他摄像头仍待验收，见 [ISP 记录](docs/ISP.md)。
 - r2 整包已完成编译、97 项静态检查及 78 项包内检查，尚未刷机。文件信息与验收边界见 [R2 发布记录](docs/RELEASE-r2.md)。
 
 这是一份工程版适配，不能据此宣称所有外设、摄像头画质或 Windows 式多屏操作已经通过验收。
@@ -21,7 +21,8 @@ RK3576 CM5 核心板与官方底板的 Android 14 适配层，构建目标为 `r
 python3 /path/to/DshanPi-A1_CM5-Android14/apply-overlay.py /path/to/android-sdk --check
 python3 /path/to/DshanPi-A1_CM5-Android14/apply-overlay.py /path/to/android-sdk
 cd /path/to/android-sdk
-BUILD_NUMBER=cm5_20261204_r2 JOBS=8 BOARD_MODE=usb \
+CM5_BUILDROOT_RKAIQ=/path/to/BuildrootSDK/external/camera_engine_rkaiq/rkaiq \
+BUILD_NUMBER=cm5_20261204_r3 JOBS=8 BOARD_MODE=usb \
     bash /path/to/DshanPi-A1_CM5-Android14/rebuild-cm5.sh
 ```
 
@@ -39,6 +40,7 @@ BUILD_NUMBER=cm5_20261204_r2 JOBS=8 BOARD_MODE=usb \
 | `verify-cm5.py` / `verify-package.py` | 源码/设备树、分区容量、包头和 super 几何校验 |
 | `third_party/smartdock/` | 固定版本的上游对应源码 |
 | `tools/camera/` | 传感器控制读取和彩条、CIF 原始帧诊断工具 |
+| `tools/isp/` | Buildroot RKAIQ 补丁、输入哈希清单与 Bionic/桥接库构建脚本 |
 
 另见 [硬件状态](docs/HARDWARE.md)、[桌面说明](docs/DESKTOP.md)、[Buildroot ISP 来源](docs/ISP.md)、[无线休眠故障与恢复](docs/RADIO.md)。
 

@@ -18,7 +18,7 @@ ln -sfn "$SDK/prebuilts/build-tools/linux-x86/bin/py3-cmd" "$HOST_BIN/python"
 ln -sfn "$SDK/prebuilts/build-tools/linux-x86/bin/py2-cmd" "$HOST_BIN/python2"
 export PATH="$HOST_BIN:$SDK/prebuilts/clang/host/linux-x86/clang-r487747c/bin:$PATH"
 export LC_ALL=C.UTF-8
-export BUILD_NUMBER="${BUILD_NUMBER:-cm5_20261204_r2}"
+export BUILD_NUMBER="${BUILD_NUMBER:-cm5_20261204_r3}"
 source build/envsetup.sh >/dev/null
 lunch rk3576_cm5-userdebug
 
@@ -49,6 +49,7 @@ cp kernel-6.1/arch/arm64/boot/Image "$OUT/kernel"
     ./scripts/pack_resource.sh ../kernel-6.1/resource.img
     cp resource.img ../kernel-6.1/resource.img
 )
+bash "$SCRIPT_DIR/tools/isp/build-isp.sh"
 make -j"$JOBS"
 make -j"$JOBS" lpunpack
 ./mkimage.sh

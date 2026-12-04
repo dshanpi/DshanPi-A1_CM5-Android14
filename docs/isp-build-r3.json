@@ -1,0 +1,16 @@
+{
+  "source_revision": "357a6f0ef66ff2ff0dbada5eca9bbf608e19e499",
+  "patch_sha256": "b8947e2eb6767750b2fc3f9929ea1071b3416338a0d25149fa28f2c28a1c2b34",
+  "target": "aarch64-linux-android34",
+  "libraries": {
+    "librkaiq.so": {
+      "sha256": "08892a83e86f5ec4cc958ce69a58aa450387fb1879957434dd7f2ec4af60f2d2",
+      "size": 2155712
+    },
+    "librkisp.so": {
+      "sha256": "4a5d129bf78c83a9b0e50563e2843174a73c7210a4ca2dd73c565bff54c93c19",
+      "size": 271280
+    }
+  },
+  "inputs_sha256": "60d7838aae175db9245629fe82dd77dd741119a6d517dd34a12cf12e0cf0995d"
+}
