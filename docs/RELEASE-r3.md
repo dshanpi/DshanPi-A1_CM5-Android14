@@ -2,6 +2,10 @@
 
 2026-12-04 完成 Android 编译、Rockchip 整包封装、包内验证与本机下载校验。本镜像尚未刷入样机，不能据此宣称所有外设已验收。
 
+下载：[R3 Release](https://github.com/dshanpi/DshanPi-A1_CM5-Android14/releases/tag/android14-r3-20261204)。发布附件为 ZIP 压缩包（899192145 字节），解压得到下表的整包镜像。ZIP SHA256：`f16dc9efd40f58390adf6b6804a08c90661cfd8c39abe701a1c77ad4e2f769fc`。
+
+烧写步骤统一参照 [官方 eMMC 烧写教程](https://wiki.dshanpi.org/docs/DshanPi-A1_CM5/QuickStart/FlashEMMC)。RKDevTool「升级固件」选择解压后的 `.img`。附件 `SHA256SUMS.txt` 同时列出压缩包与原始镜像校验值。
+
 | 项目 | 值 |
 |---|---|
 | 构建目标 | `rk3576_cm5-userdebug` |

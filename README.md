@@ -13,6 +13,10 @@ RK3576 CM5 核心板与官方底板的 Android 14 适配层，构建目标为 `r
 
 这是一份工程版适配，不能据此宣称所有外设、摄像头画质或 Windows 式多屏操作已经通过验收。
 
+## 下载与烧写
+
+镜像通过 [GitHub Releases](https://github.com/dshanpi/DshanPi-A1_CM5-Android14/releases) 发布。下载对应版本的 `.img.zip`，校验 `SHA256SUMS.txt` 后解压；烧写操作统一参照 [官方 eMMC 烧写教程](https://wiki.dshanpi.org/docs/DshanPi-A1_CM5/QuickStart/FlashEMMC)。使用 RKDevTool「升级固件」时选择解压得到的 `.img`，不要选择 ZIP。各版本的验证范围以其发布说明为准。
+
 ## 构建
 
 先取得匹配的厂商 SDK，阅读 [构建说明](docs/BUILD.md)，再执行：
