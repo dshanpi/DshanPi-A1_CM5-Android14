@@ -1,2 +1,47 @@
-# DshanPi-A1_CM5-Android14
-DshanPi-A1_CM5-Android14
+# DshanPi A1 CM5 Android 14
+
+RK3576 CM5 核心板与官方底板的 Android 14 适配层，构建目标为 `rk3576_cm5-userdebug`。
+本仓库包含板级源码、设备树、Android 产品配置、Smart Dock 桌面集成和构建/校验脚本。
+需要配套的 Rockchip RK3576 Android 14 SDK；本仓库不包含完整 AOSP/厂商 SDK。
+
+## 当前进度
+
+- r0 整包已通过官方 RKDevTool 3.32「升级固件」刷入并启动 Android。
+- 当前源码加入 GT911 复位极性修正、Smart Dock 1.15.0、首次启动桌面设置、自由窗口支持和显示器 EDID 模式选择。
+- 摄像头 IQ 已从用户的 Buildroot SDK 实际取回，参数与此前 Android 配置一致。黑屏问题尚未修复；没有把 Linux ISP 二进制直接放入 Android。
+- r2 整包构建及刷机验收状态见后续发布记录。源码可构建检查、板上已有系统验证和新固件刷机验证是不同阶段。
+
+这是一份工程版适配，不能据此宣称所有外设、摄像头画质或 Windows 式多屏操作已经通过验收。
+
+## 构建
+
+先取得匹配的厂商 SDK，阅读 [构建说明](docs/BUILD.md)，再执行：
+
+```bash
+python3 /path/to/DshanPi-A1_CM5-Android14/apply-overlay.py /path/to/android-sdk --check
+python3 /path/to/DshanPi-A1_CM5-Android14/apply-overlay.py /path/to/android-sdk
+cd /path/to/android-sdk
+BUILD_NUMBER=cm5_20261204_r2 JOBS=8 BOARD_MODE=usb \
+    bash /path/to/DshanPi-A1_CM5-Android14/rebuild-cm5.sh
+```
+
+输出：`rockdev/Image-rk3576_cm5/update.img`。构建脚本不执行刷机。
+
+## 文件
+
+| 路径 | 内容 |
+|---|---|
+| `overlay/` | 相对 SDK 根目录的适配文件 |
+| `source-manifest.json` | SDK 基线、每个源文件原始与目标 SHA256 |
+| `baseline-commits.txt` | 厂商 SDK 子仓库提交 |
+| `review.patch` | 可阅读的适配差异；应用请使用 `apply-overlay.py` |
+| `rebuild-cm5.sh` / `package-cm5.sh` | 内核、Android 和 Rockchip 整包构建 |
+| `verify-cm5.py` / `verify-package.py` | 源码/设备树、分区容量、包头和 super 几何校验 |
+| `third_party/smartdock/` | 固定版本的上游对应源码 |
+| `tools/camera/` | 传感器控制读取和彩条、CIF 原始帧诊断工具 |
+
+另见 [硬件状态](docs/HARDWARE.md)、[桌面说明](docs/DESKTOP.md)、[Buildroot ISP 来源](docs/ISP.md)。
+
+## 许可证
+
+仓库自有内容使用根目录许可证。来自 Linux、AOSP、Rockchip 和 Smart Dock 的文件保留各自版权及许可证，不因收录而重新许可。Smart Dock 的 APK 保留 F-Droid 签名，对应源码与许可证一并提供；厂商算法库仍需从配套 SDK 获取。

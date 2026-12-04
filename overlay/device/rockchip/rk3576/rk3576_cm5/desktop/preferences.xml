@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='utf-8'?>
+<map>
+  <int name="launch_count" value="1" />
+  <int name="dock_layout" value="2" />
+  <string name="launch_mode">standard</string>
+  <boolean name="app_menu_fullscreen" value="false" />
+  <boolean name="lock_landscape" value="true" />
+  <string name="theme">dark</string>
+  <string name="dock_height">48</string>
+  <boolean name="round_dock" value="true" />
+  <string name="max_running_apps">10</string>
+  <string name="max_running_apps_landscape">10</string>
+  <string name="activation_method">swipe</string>
+  <string name="dock_activation_area">5</string>
+  <boolean name="auto_pin" value="true" />
+  <boolean name="auto_unpin" value="false" />
+  <boolean name="enable_nav_apps_landscape" value="true" />
+  <boolean name="enable_nav_back_landscape" value="true" />
+  <boolean name="enable_nav_home_landscape" value="true" />
+  <boolean name="enable_nav_recents_landscape" value="true" />
+  <boolean name="enable_qs_wifi_landscape" value="true" />
+  <boolean name="enable_qs_vol_landscape" value="true" />
+  <boolean name="enable_qs_date_landscape" value="true" />
+  <boolean name="enable_qs_pin_landscape" value="false" />
+</map>

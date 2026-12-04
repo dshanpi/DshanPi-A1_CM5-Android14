@@ -1,0 +1,2 @@
+PRODUCT_MAKEFILES := $(LOCAL_DIR)/rk3576_cm5.mk
+COMMON_LUNCH_CHOICES := rk3576_cm5-userdebug rk3576_cm5-user

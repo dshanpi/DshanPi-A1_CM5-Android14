@@ -1,0 +1,287 @@
+{
+  "generated_utc": "2026-12-04T10:05:16.514358+00:00",
+  "product": "rk3576_cm5-userdebug",
+  "sdk_baselines": {
+    "kernel-6.1": "f86c4ed133aa76c46110bfba546107b79577a2be",
+    "u-boot": "a0a69674676311fc5c094002223e96db5d6ae64b",
+    "device/rockchip/rk3576": "c6e07cbf2c323b88f601ce32f6f084df2358522f",
+    "device/rockchip/common": "abfca42c80497839f92e405ca4fbd026b67b7811",
+    "hardware/rockchip/audio": "7b170826e4efc5ac0af079db12c911bbaa174dd3",
+    "hardware/rockchip/camera": "dfbf23236832ae9ba135000559a0f45b9d3c7610",
+    "external/camera_engine_rkaiq": "b61818434fa7ebd284c6cd232ee88f2489c62d36",
+    "external/wifi_driver": "5c65e8de241797061ee5e740daa85361dd53e9fb",
+    "hardware/aic": "6696db4aa9b855e7a74b9dfea19518f02dc7db67",
+    "frameworks/opt/net/wifi": "3adc0651f1ac6faa682ac57ef0836be2b4531f3e"
+  },
+  "reference": {
+    "url": "https://github.com/dshanpi/DshanPi-A1_CM5-BuildrootSDK",
+    "main": "fdcc0f6b7cdc83e8e3ee57810007234c3f1e7af1",
+    "cm5-integrated-20260921": "4f45e4fca8f41aad5919a371d7c8e6dc6d907d73"
+  },
+  "files": [
+    {
+      "path": "kernel-6.1/arch/arm64/boot/dts/rockchip/Makefile",
+      "mode": 420,
+      "sha256": "4da4d72a0ab16d8731827817fdd7a5ecc1f5cfbac16da1cb5b3283a9edad28c8",
+      "baseline_sha256": "94eb3d5844269074ec5aaf6c57df15d01ce31cc96ef8066469371623ec2b8425"
+    },
+    {
+      "path": "kernel-6.1/arch/arm64/boot/dts/rockchip/rk3576-100ask-1024-768-mipi.dtsi",
+      "mode": 436,
+      "sha256": "fd9efd38448dc0ec36ff92be9a65f72d9b04f2103aa16b41811bf9edcec0c89d",
+      "baseline_sha256": null
+    },
+    {
+      "path": "kernel-6.1/arch/arm64/boot/dts/rockchip/rk3576-100ask-a1-cm5-base-v1.dtsi",
+      "mode": 436,
+      "sha256": "00d24facec22fe8ea357ed4023a1e88cf9d0567ff950f6fcd94186d47d1d7573",
+      "baseline_sha256": null
+    },
+    {
+      "path": "kernel-6.1/arch/arm64/boot/dts/rockchip/rk3576-100ask-dshanpi-a1-common.dtsi",
+      "mode": 436,
+      "sha256": "a11be8967a6661f653fb9600907a9b4513457bcf73e5e3cf10e8088a8e3ff78f",
+      "baseline_sha256": null
+    },
+    {
+      "path": "kernel-6.1/arch/arm64/boot/dts/rockchip/rk3576-100ask-ov13850-3cam.dtsi",
+      "mode": 436,
+      "sha256": "78c2f41696dd6dca576d22d9842d6fd60fac2b5c928f2b426cd468007d886492",
+      "baseline_sha256": null
+    },
+    {
+      "path": "kernel-6.1/arch/arm64/boot/dts/rockchip/rk3576-dshanpi-cm5-android.dts",
+      "mode": 436,
+      "sha256": "6b5b9226c8c7f89152f4e19253f6bd738e3dc097e3b40b7b1076866795d869a7",
+      "baseline_sha256": null
+    },
+    {
+      "path": "kernel-6.1/arch/arm64/boot/dts/rockchip/rk3576-dshanpi-cm5-pcie1-android.dts",
+      "mode": 436,
+      "sha256": "b6b392ac121fdaa3af96b78ba473f4983e9b57738fec458d3a01f850cd5534a1",
+      "baseline_sha256": null
+    },
+    {
+      "path": "kernel-6.1/arch/arm64/configs/cm5_android.config",
+      "mode": 436,
+      "sha256": "17832b2b60f6e0e0ccbea2679512559a40f3a045a5f7806e2f07f08d6ccdd3c9",
+      "baseline_sha256": null
+    },
+    {
+      "path": "kernel-6.1/drivers/net/phy/Kconfig",
+      "mode": 420,
+      "sha256": "760081da6c1ad6ab27bd61dc948577037f7448ca24c876a9f89b1e4a3b3bc178",
+      "baseline_sha256": "d4ed7ac1fcc2130014ad267d93f9dbc895f989c3140880ad964b8001c9c05c9a"
+    },
+    {
+      "path": "kernel-6.1/drivers/net/phy/Makefile",
+      "mode": 420,
+      "sha256": "711a48d64737dc5a35d09d2e43b89d10f60c89d0e83dcc811c8ea482dc9dd493",
+      "baseline_sha256": "51c0f3b969e9524d61736514d613619138da9ed4ede9657c6f9126cdf1bc4043"
+    },
+    {
+      "path": "kernel-6.1/drivers/net/phy/cm5_yt8521.c",
+      "mode": 436,
+      "sha256": "9d95f6aaca99bc6021695fb766f1410e02559b1ce5532c76b3ca2a7b2edcbc55",
+      "baseline_sha256": null
+    },
+    {
+      "path": "u-boot/arch/arm/dts/rk3576-u-boot.dtsi",
+      "mode": 436,
+      "sha256": "5b2210a4d8353210319d840331115662f4653d3b70f5d53a1a52d84b7058523c",
+      "baseline_sha256": "0da58a7b7f31908e652e288859026c1437bd2dc02357b37062ae3127410b5f22"
+    },
+    {
+      "path": "u-boot/drivers/mmc/dw_mmc.c",
+      "mode": 436,
+      "sha256": "0385d530a21f0f985c528a7359bfcf378022a7ae5e668567b89e1acc5b67f7c2",
+      "baseline_sha256": "b6ee87310656dda0dbcc81f39990a11e511113fb82f099742d6fe073fda7107a"
+    },
+    {
+      "path": "device/rockchip/rk3576/rk3576_cm5/Android.mk",
+      "mode": 436,
+      "sha256": "4f3781cd935f3dc032cb1957e51c7a8fcb342afa699bc29b22a0b24281261923",
+      "baseline_sha256": null
+    },
+    {
+      "path": "device/rockchip/rk3576/rk3576_cm5/AndroidBoard.mk",
+      "mode": 436,
+      "sha256": "9490ace1ac42ec08a77de8b7d64bcef0794fe1e459ea75103d49034140c9ef7f",
+      "baseline_sha256": null
+    },
+    {
+      "path": "device/rockchip/rk3576/rk3576_cm5/AndroidProducts.mk",
+      "mode": 436,
+      "sha256": "854351b049e9489a04a327fe605abbd309b4c2754eb0e654b62ac562bbce1e7f",
+      "baseline_sha256": null
+    },
+    {
+      "path": "device/rockchip/rk3576/rk3576_cm5/BoardConfig.mk",
+      "mode": 436,
+      "sha256": "58fe22b31d5e9a73cc68d0356f8e23996006d798683868c203805f057a3cdb45",
+      "baseline_sha256": null
+    },
+    {
+      "path": "device/rockchip/rk3576/rk3576_cm5/bt_vendor.conf",
+      "mode": 436,
+      "sha256": "8d575c62a232f89c6082b6ccf694c22c03470a2bc99c81796dcab74348098d3f",
+      "baseline_sha256": null
+    },
+    {
+      "path": "device/rockchip/rk3576/rk3576_cm5/camera3_profiles_cm5.xml",
+      "mode": 436,
+      "sha256": "a0597b86f4690600cefd90a9fc5241cf8e44f32cfaab0ca77f876f7aac639a32",
+      "baseline_sha256": null
+    },
+    {
+      "path": "device/rockchip/rk3576/rk3576_cm5/config.cfg",
+      "mode": 493,
+      "sha256": "9c13ad760d66367d3d106d094903dde97cfcf2fd7b3b63638ccd4c092d1374cd",
+      "baseline_sha256": null
+    },
+    {
+      "path": "device/rockchip/rk3576/rk3576_cm5/config.cfg_ab",
+      "mode": 493,
+      "sha256": "7e4f629f40e3500be3873c64b1eaf9efab7e0f1cc4ba3de29a3613b03caa6ae8",
+      "baseline_sha256": null
+    },
+    {
+      "path": "device/rockchip/rk3576/rk3576_cm5/config.cfg_ab_gki",
+      "mode": 493,
+      "sha256": "d400fbfc68de33e04573aa119d135a7b4534a1991bfc56d331b64ec80504ef26",
+      "baseline_sha256": null
+    },
+    {
+      "path": "device/rockchip/rk3576/rk3576_cm5/desktop/Android.mk",
+      "mode": 436,
+      "sha256": "dc0bd4cbdf3f45cda9de2e1fa30e932674f3a9f3afec46ad7197da2152bf0624",
+      "baseline_sha256": null
+    },
+    {
+      "path": "device/rockchip/rk3576/rk3576_cm5/desktop/LICENSE-SmartDock",
+      "mode": 436,
+      "sha256": "230184f60bae2feaf244f10a8bac053c8ff33a183bcc365b4d8b876d2b7f4809",
+      "baseline_sha256": null
+    },
+    {
+      "path": "device/rockchip/rk3576/rk3576_cm5/desktop/SmartDock-1.15.0.apk",
+      "mode": 436,
+      "sha256": "c7c3231431fac5120012d269cfbdff80a28a38230a6980b0f9b5157a8e8b02ea",
+      "baseline_sha256": null
+    },
+    {
+      "path": "device/rockchip/rk3576/rk3576_cm5/desktop/cm5-desktop-init.sh",
+      "mode": 436,
+      "sha256": "32c9145ee5db42c5e85359065ae950b8288832e01a60438f0074e568d4d8ecce",
+      "baseline_sha256": null
+    },
+    {
+      "path": "device/rockchip/rk3576/rk3576_cm5/desktop/desktop.mk",
+      "mode": 436,
+      "sha256": "b329bed6d2dd905f64c95e629e645a5611cc473e2a8484f8d9ea6a8bb320c150",
+      "baseline_sha256": null
+    },
+    {
+      "path": "device/rockchip/rk3576/rk3576_cm5/desktop/init.cm5-desktop.rc",
+      "mode": 436,
+      "sha256": "31f7b1bf5e0e0dfdc3baf19608ed5f7a788be346e05e85244201065946772542",
+      "baseline_sha256": null
+    },
+    {
+      "path": "device/rockchip/rk3576/rk3576_cm5/desktop/preferences.xml",
+      "mode": 436,
+      "sha256": "cc8d766c1067a33f7f4951fbf434b8fd83a15f608ef2f93ef2283e4dc84049e9",
+      "baseline_sha256": null
+    },
+    {
+      "path": "device/rockchip/rk3576/rk3576_cm5/dt-overlay.in",
+      "mode": 493,
+      "sha256": "8d9e7b624efdaa77977db7c476b76a64d6f75712c0b18dd203a9c42aa896f3b1",
+      "baseline_sha256": null
+    },
+    {
+      "path": "device/rockchip/rk3576/rk3576_cm5/init.cm5.rc",
+      "mode": 436,
+      "sha256": "ca56e08a48c48c63498fb4c37f0d6c372b752fd9e14d63abe96bad1b53fb9f3f",
+      "baseline_sha256": null
+    },
+    {
+      "path": "device/rockchip/rk3576/rk3576_cm5/init.insmod.cfg",
+      "mode": 436,
+      "sha256": "8ada66456ed6d511ccc868091ef7b2b837cf91f8227527980c8247d2530188e8",
+      "baseline_sha256": null
+    },
+    {
+      "path": "device/rockchip/rk3576/rk3576_cm5/media_profiles_default.xml",
+      "mode": 493,
+      "sha256": "34497b91048b896e6dfae7d89e44b0ee1d32d0cb584d46234cc9b3ce29abf4a3",
+      "baseline_sha256": null
+    },
+    {
+      "path": "device/rockchip/rk3576/rk3576_cm5/ota/loader/readme.txt",
+      "mode": 493,
+      "sha256": "dbb7d64a163f204d707c45d2ef98f643c1f1677a8e4d5ec6d4b04a574e96daa6",
+      "baseline_sha256": null
+    },
+    {
+      "path": "device/rockchip/rk3576/rk3576_cm5/overlay/frameworks/base/core/res/res/values/cm5_desktop.xml",
+      "mode": 436,
+      "sha256": "7febc9714ddd108ed21d7f6c37a4988151e203457848bbc4cab4186150bf07ea",
+      "baseline_sha256": null
+    },
+    {
+      "path": "device/rockchip/rk3576/rk3576_cm5/rk3576_cm5.mk",
+      "mode": 436,
+      "sha256": "b62c6b36bdabc69db5722325499a6818863fdb23ab40f8df1da1daf50f287a25",
+      "baseline_sha256": null
+    },
+    {
+      "path": "device/rockchip/rk3576/rk3576_cm5/sepolicy/genfs_contexts",
+      "mode": 420,
+      "sha256": "33ae50892cc423fd83d3d65fd8861aaddd4b75faa4f338df5399519e68006fa0",
+      "baseline_sha256": null
+    },
+    {
+      "path": "device/rockchip/common/modules/kernel_config.mk",
+      "mode": 420,
+      "sha256": "bf9efdbd4e7233df570d07f0c3769ce8a76e6dc28a0450b08508b304ea8b35e5",
+      "baseline_sha256": "582699565d95cb5ae2b60bd2136e9cf1e3788765b2a812e79477a6f3c934151f"
+    },
+    {
+      "path": "hardware/rockchip/audio/tinyalsa_hal/Android.mk",
+      "mode": 420,
+      "sha256": "dc5e8ec717483a6cc30d80da7b54e935c483aa5e37e70364c01d8760c762cc5d",
+      "baseline_sha256": "fdfeb138a3933ddf9499380b422761c0b928b0f6fdbac85aaf0125d4425819a1"
+    },
+    {
+      "path": "hardware/rockchip/audio/tinyalsa_hal/codec_config/cm5_es8388_config.h",
+      "mode": 436,
+      "sha256": "7822a3f83c3b507d8f62fa59327b8ac0bbc014a758c23afa4f794e036a1fd5df",
+      "baseline_sha256": null
+    },
+    {
+      "path": "hardware/rockchip/audio/tinyalsa_hal/codec_config/config_list.h",
+      "mode": 420,
+      "sha256": "099aa14dfa95e44a68fb7d7524f54bbd4140257460fb3796dc5ea1fc99da8353",
+      "baseline_sha256": "7f17ddb82a8b62a8d3cf53fc43f810b55b20740011396ceda2af3cf08505de35"
+    },
+    {
+      "path": "hardware/rockchip/camera/etc/camera_etc.mk",
+      "mode": 420,
+      "sha256": "abf587723dfd0bf34e72f04392baaa866963909a8cab3eb91df439e043a88ac4",
+      "baseline_sha256": "7ff707c0e2570b51879a6c3ed1757950fb76f8041ab4079926fc9ace5bbdf450"
+    },
+    {
+      "path": "external/camera_engine_rkaiq/iqfiles/isp39/ov13850_ZC-OV13850R2A-V1_Largan-50064B31.json",
+      "mode": 436,
+      "sha256": "01ae49666c6e55aca4f412f2ae9fe96158a610e60c401bfafd4f373471cb4856",
+      "baseline_sha256": null
+    },
+    {
+      "path": "external/wifi_driver/wifi.load",
+      "mode": 420,
+      "sha256": "65112782b7a1fd0c112bac467ccb6818e64a9a4ba22eee9081a381bf7d7258cb",
+      "baseline_sha256": "6cd7067bba9f09239aff0c919ef6085d41bb3db96591360a386d267954512808"
+    }
+  ]
+}

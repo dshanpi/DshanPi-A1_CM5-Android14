@@ -1,0 +1,4 @@
+# Board UART for the AIC8800D80 Bluetooth HAL.
+on post-fs-data
+    chown bluetooth bluetooth /dev/ttyS7
+    chmod 0660 /dev/ttyS7

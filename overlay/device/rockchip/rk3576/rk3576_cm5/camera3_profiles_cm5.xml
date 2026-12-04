@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CameraSettings>
+    <Profiles cameraId="0" name="ov13850" moduleId="m00">
+        <Supported_hardware>
+            <hwType value="SUPPORTED_HW_RKISP1" />
+        </Supported_hardware>
+        <Android_metadata>
+            <control.aeAvailableTargetFpsRanges value="7,7,15,30,30,30" />
+            <jpeg.maxSize value="20000000" />
+            <jpeg.availableThumbnailSizes value="0,0,160,120,320,180,320,240" />
+            <scaler.availableStreamConfigurations value="                 BLOB,4096x3072,OUTPUT,                 BLOB,2112x1568,OUTPUT,                 BLOB,1920x1080,OUTPUT,                 BLOB,1280x960,OUTPUT,                 BLOB,1280x720,OUTPUT,                 BLOB,640x480,OUTPUT,                 BLOB,352x288,OUTPUT,                 BLOB,320x240,OUTPUT,                 BLOB,176x144,OUTPUT,                 YCbCr_420_888,4096x3072,OUTPUT,                 YCbCr_420_888,2112x1568,OUTPUT,                 YCbCr_420_888,1920x1080,OUTPUT,                 YCbCr_420_888,1280x960,OUTPUT,                 YCbCr_420_888,1280x720,OUTPUT,                 YCbCr_420_888,640x480,OUTPUT,                 YCbCr_420_888,352x288,OUTPUT,                 YCbCr_420_888,320x240,OUTPUT,                 YCbCr_420_888,176x144,OUTPUT,                 IMPLEMENTATION_DEFINED,4096x3072,OUTPUT,                 IMPLEMENTATION_DEFINED,2112x1568,OUTPUT,                 IMPLEMENTATION_DEFINED,1920x1080,OUTPUT,                 IMPLEMENTATION_DEFINED,1280x960,OUTPUT,                 IMPLEMENTATION_DEFINED,1280x720,OUTPUT,                 IMPLEMENTATION_DEFINED,640x480,OUTPUT,                 IMPLEMENTATION_DEFINED,352x288,OUTPUT,                 IMPLEMENTATION_DEFINED,320x240,OUTPUT,                 IMPLEMENTATION_DEFINED,176x144,OUTPUT" />
+            <scaler.availableMinFrameDurations value="                 BLOB,4096x3072,150000000,                 BLOB,2112x1568,33333333,                 BLOB,1920x1080,33333333,                 BLOB,1280x960,33333333,                 BLOB,1280x720,33333333,                 BLOB,640x480,33333333,                 BLOB,352x288,33333333,                 BLOB,320x240,33333333,                 BLOB,176x144,33333333,                 YCbCr_420_888,4096x3072,50000000,                 YCbCr_420_888,2112x1568,33333333,                 YCbCr_420_888,1920x1080,33333333,                 YCbCr_420_888,1280x960,33333333,                 YCbCr_420_888,1280x720,33333333,                 YCbCr_420_888,640x480,33333333,                 YCbCr_420_888,352x288,33333333,                 YCbCr_420_888,320x240,33333333,                 YCbCr_420_888,176x144,33333333,                 IMPLEMENTATION_DEFINED,4096x3072,150000000,                 IMPLEMENTATION_DEFINED,2112x1568,33333333,                 IMPLEMENTATION_DEFINED,1920x1080,33333333,                 IMPLEMENTATION_DEFINED,1280x960,33333333,                 IMPLEMENTATION_DEFINED,1280x720,33333333,                 IMPLEMENTATION_DEFINED,640x480,33333333,                 IMPLEMENTATION_DEFINED,352x288,33333333,                 IMPLEMENTATION_DEFINED,320x240,33333333,                 IMPLEMENTATION_DEFINED,176x144,33333333" />
+            <scaler.availableStallDurations value="                                                    BLOB,4096x3072,150000000,                                                    BLOB,2112x1568,33333333,                                                    BLOB,1920x1080,33333333,                                                    BLOB,1280x960,33333333,                                                    BLOB,1280x720,33333333,                                                    BLOB,640x480,33333333,                                                    BLOB,352x288,33333333,                                                    BLOB,320x240,33333333,                                                    BLOB,176x144,33333333" />
+            <sensor.info.activeArraySize value="0,0,4224,3136" />
+            <sensor.info.sensitivityRange value="32,2400" />
+            <sensor.info.exposureTimeRange value="100000,200000000" />
+            <sensor.info.maxFrameDuration value="200000000" />
+            <sensor.info.pixelArraySize value="4224x3136" />
+            <sensor.maxAnalogSensitivity value="2400" />
+            <colorCorrection.availableAberrationModes value="OFF" />
+            <control.availableModes value="AUTO" />
+            <control.aeAvailableAntibandingModes value="50HZ,60Hz" />
+            <control.aeAvailableModes value="ON" />
+            <control.aeLockAvailable value="FALSE" />
+            <control.aeCompensationRange value="0,0" />
+            <control.aeCompensationStep value="0,1" />
+            <control.afAvailableModes value="OFF" />
+            <control.availableEffects value="OFF" />
+            <control.awbAvailableModes value="AUTO,INCANDESCENT,FLUORESCENT,DAYLIGHT,CLOUDY_DAYLIGHT" />
+            <control.awbLockAvailable value="FALSE" />
+            <control.availableSceneModes value="DISABLED" />
+            <control.availableVideoStabilizationModes value="OFF" />
+            <control.maxRegions value="1,0,0" />
+            <lens.info.availableApertures value="2.0" />
+            <lens.info.availableFocalLengths value="2.04" />
+            <lens.info.availableOpticalStabilization value="OFF" />
+            <lens.info.hyperfocalDistance value="0.0" />
+            <lens.info.minimumFocusDistance value="0.0" />
+            <lens.facing value="BACK" />
+            <request.maxNumOutputStreams value="1,2,1" />
+            <request.pipelineMaxDepth value="4" />
+            <request.maxNumInputStreams value="0" />
+            <request.partialResultCount value="1" />
+            <request.availableCapabilities value="BACKWARD_COMPATIBLE" />
+            <request.availableRequestKeys value="blackLevel.lock,                 colorCorrection.aberrationMode,                 colorCorrection.gains,                 colorCorrection.transform,                 control.aeAntibandingMode,                 control.aeExposureCompensation,                 control.aeLock,                 control.aeMode,                 control.aeTargetFpsRange,                 control.aePrecaptureTrigger,                 control.afMode,                 control.aeRegions,                 control.afRegions,                 control.afTrigger,                 control.awbLock,                 control.awbMode,                 control.captureIntent,                 control.effectMode,                 control.mode,                 control.sceneMode,                 control.videoStabilizationMode,                 edge.mode,                 flash.mode,                 jpeg.gpsLocation,                 jpeg.orientation,                 jpeg.quality,                 jpeg.thumbnailQuality,                 jpeg.thumbnailSize,                 lens.aperture,                 lens.focalLength,                 lens.opticalStabilizationMode,                 noiseReduction.mode,                 scaler.cropRegion,                 statistics.faceDetectMode,                 statistics.hotPixelMapMode,                 statistics.sceneFlicker,                 statistics.lensShadingMapMode                 " />
+            <request.availableResultKeys value="colorCorrection.mode,                 colorCorrection.transform,                 colorCorrection.gains,                 colorCorrection.aberrationCorrectionMode,                 control.aeAntibandingMode,                 control.aeExposureCompensation,                 control.aeLock,                 control.aeMode,                 control.aeTargetFpsRange,                 control.aePrecaptureTrigger,                 control.afMode,                 control.afRegions,                 control.afTrigger,                 control.awbLock,                 control.awbMode,                 control.captureIntent,                 control.effectMode,                 control.mode,                 control.sceneMode,                 control.videoStabilizationMode,                 control.aeState,                 control.afState,                 control.awbState,                 sync.frameNumber,                 edge.mode,                 flash.mode,                 jpeg.gpsLocation,                 jpeg.orientation,                 jpeg.quality,                 jpeg.thumbnailQuality,                 jpeg.thumbnailSize,                 lens.focalLength,                 lens.aperture,                 lens.opticalStabilizationMode,                 request.pipelineDepth,                 scaler.cropRegion,                 sensor.testPatternData,                 sensor.testPatternMode,                 sensor.timestamp,                 sensor.frameDuration,                 sensor.rollingShutterSkew,                 statistics.faceDetectMode,                 statistics.hotPixelMapMode,                 statistics.faces,                 noiseReduction.mode,                 statistics.sceneFlicker,                 statistics.lensShadingMapMode                 " />
+            <request.availableCharacteristicsKeys value="0" />
+            <scaler.availableMaxDigitalZoom value="4.0" />
+            <scaler.availableInputOutputFormatsMap value="IMPLEMENTATION_DEFINED,2,YCbCr_420_888,BLOB,YCbCr_420_888,2,YCbCr_420_888,BLOB" />
+            <scaler.croppingType value="CENTER_ONLY" />
+            <sensor.info.colorFilterArrangement value="BGGR" />
+            <sensor.info.physicalSize value="5.5,4.5" />
+            <sensor.info.whiteLevel value="0" />
+            <sensor.info.timestampSource value="UNKNOWN" />
+            <sensor.baseGainFactor value="0,1" />
+            <sensor.blackLevelPattern value="0,0,0,0" />
+            <sensor.orientation value="90" />
+            <sensor.profileHueSatMapDimensions value="0,0,0" />
+            <sensor.availableTestPatternModes value="OFF,COLOR_BARS" />
+            <info.supportedHardwareLevel value="LIMITED" />
+            <statistics.info.availableFaceDetectModes value="OFF" />
+            <statistics.info.histogramBucketCount value="0" />
+            <statistics.info.maxFaceCount value="0" />
+            <statistics.info.availableHotPixelMapModes value="OFF" />
+            <statistics.info.availableLensShadingMapModes value="OFF" />
+            <flash.colorTemperature value="0" />
+            <flash.info.available value="FALSE" />
+            <flash.info.chargeDuration value="1000000" />
+            <flash.maxEnergy value="10" />
+            <sync.maxLatency value="UNKNOWN" />
+            <reprocess.maxCaptureStall value="4" />
+            <edge.availableEdgeModes value="OFF,FAST,HIGH_QUALITY" />
+            <noiseReduction.availableNoiseReductionModes value="OFF,FAST,HIGH_QUALITY" />
+        </Android_metadata>
+        <Hal_tuning_RKISP1>
+            <supportTuningSize value="4224x3136,2112x1568" />
+            <forceAutoGenAndroidMetas value="true" />
+        </Hal_tuning_RKISP1>
+        <Sensor_info_RKISP1>
+            <sensorType value="SENSOR_TYPE_RAW" />
+            <frame.initialSkip value="0" />
+        </Sensor_info_RKISP1>
+    </Profiles>
+    <Profiles cameraId="1" name="ov13850" moduleId="m01">
+        <Supported_hardware>
+            <hwType value="SUPPORTED_HW_RKISP1" />
+        </Supported_hardware>
+        <Android_metadata>
+            <control.aeAvailableTargetFpsRanges value="7,7,15,30,30,30" />
+            <jpeg.maxSize value="20000000" />
+            <jpeg.availableThumbnailSizes value="0,0,160,120,320,180,320,240" />
+            <scaler.availableStreamConfigurations value="                 BLOB,4096x3072,OUTPUT,                 BLOB,2112x1568,OUTPUT,                 BLOB,1920x1080,OUTPUT,                 BLOB,1280x960,OUTPUT,                 BLOB,1280x720,OUTPUT,                 BLOB,640x480,OUTPUT,                 BLOB,352x288,OUTPUT,                 BLOB,320x240,OUTPUT,                 BLOB,176x144,OUTPUT,                 YCbCr_420_888,4096x3072,OUTPUT,                 YCbCr_420_888,2112x1568,OUTPUT,                 YCbCr_420_888,1920x1080,OUTPUT,                 YCbCr_420_888,1280x960,OUTPUT,                 YCbCr_420_888,1280x720,OUTPUT,                 YCbCr_420_888,640x480,OUTPUT,                 YCbCr_420_888,352x288,OUTPUT,                 YCbCr_420_888,320x240,OUTPUT,                 YCbCr_420_888,176x144,OUTPUT,                 IMPLEMENTATION_DEFINED,4096x3072,OUTPUT,                 IMPLEMENTATION_DEFINED,2112x1568,OUTPUT,                 IMPLEMENTATION_DEFINED,1920x1080,OUTPUT,                 IMPLEMENTATION_DEFINED,1280x960,OUTPUT,                 IMPLEMENTATION_DEFINED,1280x720,OUTPUT,                 IMPLEMENTATION_DEFINED,640x480,OUTPUT,                 IMPLEMENTATION_DEFINED,352x288,OUTPUT,                 IMPLEMENTATION_DEFINED,320x240,OUTPUT,                 IMPLEMENTATION_DEFINED,176x144,OUTPUT" />
+            <scaler.availableMinFrameDurations value="                 BLOB,4096x3072,150000000,                 BLOB,2112x1568,33333333,                 BLOB,1920x1080,33333333,                 BLOB,1280x960,33333333,                 BLOB,1280x720,33333333,                 BLOB,640x480,33333333,                 BLOB,352x288,33333333,                 BLOB,320x240,33333333,                 BLOB,176x144,33333333,                 YCbCr_420_888,4096x3072,50000000,                 YCbCr_420_888,2112x1568,33333333,                 YCbCr_420_888,1920x1080,33333333,                 YCbCr_420_888,1280x960,33333333,                 YCbCr_420_888,1280x720,33333333,                 YCbCr_420_888,640x480,33333333,                 YCbCr_420_888,352x288,33333333,                 YCbCr_420_888,320x240,33333333,                 YCbCr_420_888,176x144,33333333,                 IMPLEMENTATION_DEFINED,4096x3072,150000000,                 IMPLEMENTATION_DEFINED,2112x1568,33333333,                 IMPLEMENTATION_DEFINED,1920x1080,33333333,                 IMPLEMENTATION_DEFINED,1280x960,33333333,                 IMPLEMENTATION_DEFINED,1280x720,33333333,                 IMPLEMENTATION_DEFINED,640x480,33333333,                 IMPLEMENTATION_DEFINED,352x288,33333333,                 IMPLEMENTATION_DEFINED,320x240,33333333,                 IMPLEMENTATION_DEFINED,176x144,33333333" />
+            <scaler.availableStallDurations value="                                                    BLOB,4096x3072,150000000,                                                    BLOB,2112x1568,33333333,                                                    BLOB,1920x1080,33333333,                                                    BLOB,1280x960,33333333,                                                    BLOB,1280x720,33333333,                                                    BLOB,640x480,33333333,                                                    BLOB,352x288,33333333,                                                    BLOB,320x240,33333333,                                                    BLOB,176x144,33333333" />
+            <sensor.info.activeArraySize value="0,0,4224,3136" />
+            <sensor.info.sensitivityRange value="32,2400" />
+            <sensor.info.exposureTimeRange value="100000,200000000" />
+            <sensor.info.maxFrameDuration value="200000000" />
+            <sensor.info.pixelArraySize value="4224x3136" />
+            <sensor.maxAnalogSensitivity value="2400" />
+            <colorCorrection.availableAberrationModes value="OFF" />
+            <control.availableModes value="AUTO" />
+            <control.aeAvailableAntibandingModes value="50HZ,60Hz" />
+            <control.aeAvailableModes value="ON" />
+            <control.aeLockAvailable value="FALSE" />
+            <control.aeCompensationRange value="0,0" />
+            <control.aeCompensationStep value="0,1" />
+            <control.afAvailableModes value="OFF" />
+            <control.availableEffects value="OFF" />
+            <control.awbAvailableModes value="AUTO,INCANDESCENT,FLUORESCENT,DAYLIGHT,CLOUDY_DAYLIGHT" />
+            <control.awbLockAvailable value="FALSE" />
+            <control.availableSceneModes value="DISABLED" />
+            <control.availableVideoStabilizationModes value="OFF" />
+            <control.maxRegions value="1,0,0" />
+            <lens.info.availableApertures value="2.0" />
+            <lens.info.availableFocalLengths value="2.04" />
+            <lens.info.availableOpticalStabilization value="OFF" />
+            <lens.info.hyperfocalDistance value="0.0" />
+            <lens.info.minimumFocusDistance value="0.0" />
+            <lens.facing value="BACK" />
+            <request.maxNumOutputStreams value="1,2,1" />
+            <request.pipelineMaxDepth value="4" />
+            <request.maxNumInputStreams value="0" />
+            <request.partialResultCount value="1" />
+            <request.availableCapabilities value="BACKWARD_COMPATIBLE" />
+            <request.availableRequestKeys value="blackLevel.lock,                 colorCorrection.aberrationMode,                 colorCorrection.gains,                 colorCorrection.transform,                 control.aeAntibandingMode,                 control.aeExposureCompensation,                 control.aeLock,                 control.aeMode,                 control.aeTargetFpsRange,                 control.aePrecaptureTrigger,                 control.afMode,                 control.aeRegions,                 control.afRegions,                 control.afTrigger,                 control.awbLock,                 control.awbMode,                 control.captureIntent,                 control.effectMode,                 control.mode,                 control.sceneMode,                 control.videoStabilizationMode,                 edge.mode,                 flash.mode,                 jpeg.gpsLocation,                 jpeg.orientation,                 jpeg.quality,                 jpeg.thumbnailQuality,                 jpeg.thumbnailSize,                 lens.aperture,                 lens.focalLength,                 lens.opticalStabilizationMode,                 noiseReduction.mode,                 scaler.cropRegion,                 statistics.faceDetectMode,                 statistics.hotPixelMapMode,                 statistics.sceneFlicker,                 statistics.lensShadingMapMode                 " />
+            <request.availableResultKeys value="colorCorrection.mode,                 colorCorrection.transform,                 colorCorrection.gains,                 colorCorrection.aberrationCorrectionMode,                 control.aeAntibandingMode,                 control.aeExposureCompensation,                 control.aeLock,                 control.aeMode,                 control.aeTargetFpsRange,                 control.aePrecaptureTrigger,                 control.afMode,                 control.afRegions,                 control.afTrigger,                 control.awbLock,                 control.awbMode,                 control.captureIntent,                 control.effectMode,                 control.mode,                 control.sceneMode,                 control.videoStabilizationMode,                 control.aeState,                 control.afState,                 control.awbState,                 sync.frameNumber,                 edge.mode,                 flash.mode,                 jpeg.gpsLocation,                 jpeg.orientation,                 jpeg.quality,                 jpeg.thumbnailQuality,                 jpeg.thumbnailSize,                 lens.focalLength,                 lens.aperture,                 lens.opticalStabilizationMode,                 request.pipelineDepth,                 scaler.cropRegion,                 sensor.testPatternData,                 sensor.testPatternMode,                 sensor.timestamp,                 sensor.frameDuration,                 sensor.rollingShutterSkew,                 statistics.faceDetectMode,                 statistics.hotPixelMapMode,                 statistics.faces,                 noiseReduction.mode,                 statistics.sceneFlicker,                 statistics.lensShadingMapMode                 " />
+            <request.availableCharacteristicsKeys value="0" />
+            <scaler.availableMaxDigitalZoom value="4.0" />
+            <scaler.availableInputOutputFormatsMap value="IMPLEMENTATION_DEFINED,2,YCbCr_420_888,BLOB,YCbCr_420_888,2,YCbCr_420_888,BLOB" />
+            <scaler.croppingType value="CENTER_ONLY" />
+            <sensor.info.colorFilterArrangement value="BGGR" />
+            <sensor.info.physicalSize value="5.5,4.5" />
+            <sensor.info.whiteLevel value="0" />
+            <sensor.info.timestampSource value="UNKNOWN" />
+            <sensor.baseGainFactor value="0,1" />
+            <sensor.blackLevelPattern value="0,0,0,0" />
+            <sensor.orientation value="90" />
+            <sensor.profileHueSatMapDimensions value="0,0,0" />
+            <sensor.availableTestPatternModes value="OFF,COLOR_BARS" />
+            <info.supportedHardwareLevel value="LIMITED" />
+            <statistics.info.availableFaceDetectModes value="OFF" />
+            <statistics.info.histogramBucketCount value="0" />
+            <statistics.info.maxFaceCount value="0" />
+            <statistics.info.availableHotPixelMapModes value="OFF" />
+            <statistics.info.availableLensShadingMapModes value="OFF" />
+            <flash.colorTemperature value="0" />
+            <flash.info.available value="FALSE" />
+            <flash.info.chargeDuration value="1000000" />
+            <flash.maxEnergy value="10" />
+            <sync.maxLatency value="UNKNOWN" />
+            <reprocess.maxCaptureStall value="4" />
+            <edge.availableEdgeModes value="OFF,FAST,HIGH_QUALITY" />
+            <noiseReduction.availableNoiseReductionModes value="OFF,FAST,HIGH_QUALITY" />
+        </Android_metadata>
+        <Hal_tuning_RKISP1>
+            <supportTuningSize value="4224x3136,2112x1568" />
+            <forceAutoGenAndroidMetas value="true" />
+        </Hal_tuning_RKISP1>
+        <Sensor_info_RKISP1>
+            <sensorType value="SENSOR_TYPE_RAW" />
+            <frame.initialSkip value="0" />
+        </Sensor_info_RKISP1>
+    </Profiles>
+    <Profiles cameraId="2" name="ov13850" moduleId="m02">
+        <Supported_hardware>
+            <hwType value="SUPPORTED_HW_RKISP1" />
+        </Supported_hardware>
+        <Android_metadata>
+            <control.aeAvailableTargetFpsRanges value="7,7,15,30,30,30" />
+            <jpeg.maxSize value="20000000" />
+            <jpeg.availableThumbnailSizes value="0,0,160,120,320,180,320,240" />
+            <scaler.availableStreamConfigurations value="                 BLOB,4096x3072,OUTPUT,                 BLOB,2112x1568,OUTPUT,                 BLOB,1920x1080,OUTPUT,                 BLOB,1280x960,OUTPUT,                 BLOB,1280x720,OUTPUT,                 BLOB,640x480,OUTPUT,                 BLOB,352x288,OUTPUT,                 BLOB,320x240,OUTPUT,                 BLOB,176x144,OUTPUT,                 YCbCr_420_888,4096x3072,OUTPUT,                 YCbCr_420_888,2112x1568,OUTPUT,                 YCbCr_420_888,1920x1080,OUTPUT,                 YCbCr_420_888,1280x960,OUTPUT,                 YCbCr_420_888,1280x720,OUTPUT,                 YCbCr_420_888,640x480,OUTPUT,                 YCbCr_420_888,352x288,OUTPUT,                 YCbCr_420_888,320x240,OUTPUT,                 YCbCr_420_888,176x144,OUTPUT,                 IMPLEMENTATION_DEFINED,4096x3072,OUTPUT,                 IMPLEMENTATION_DEFINED,2112x1568,OUTPUT,                 IMPLEMENTATION_DEFINED,1920x1080,OUTPUT,                 IMPLEMENTATION_DEFINED,1280x960,OUTPUT,                 IMPLEMENTATION_DEFINED,1280x720,OUTPUT,                 IMPLEMENTATION_DEFINED,640x480,OUTPUT,                 IMPLEMENTATION_DEFINED,352x288,OUTPUT,                 IMPLEMENTATION_DEFINED,320x240,OUTPUT,                 IMPLEMENTATION_DEFINED,176x144,OUTPUT" />
+            <scaler.availableMinFrameDurations value="                 BLOB,4096x3072,150000000,                 BLOB,2112x1568,33333333,                 BLOB,1920x1080,33333333,                 BLOB,1280x960,33333333,                 BLOB,1280x720,33333333,                 BLOB,640x480,33333333,                 BLOB,352x288,33333333,                 BLOB,320x240,33333333,                 BLOB,176x144,33333333,                 YCbCr_420_888,4096x3072,50000000,                 YCbCr_420_888,2112x1568,33333333,                 YCbCr_420_888,1920x1080,33333333,                 YCbCr_420_888,1280x960,33333333,                 YCbCr_420_888,1280x720,33333333,                 YCbCr_420_888,640x480,33333333,                 YCbCr_420_888,352x288,33333333,                 YCbCr_420_888,320x240,33333333,                 YCbCr_420_888,176x144,33333333,                 IMPLEMENTATION_DEFINED,4096x3072,150000000,                 IMPLEMENTATION_DEFINED,2112x1568,33333333,                 IMPLEMENTATION_DEFINED,1920x1080,33333333,                 IMPLEMENTATION_DEFINED,1280x960,33333333,                 IMPLEMENTATION_DEFINED,1280x720,33333333,                 IMPLEMENTATION_DEFINED,640x480,33333333,                 IMPLEMENTATION_DEFINED,352x288,33333333,                 IMPLEMENTATION_DEFINED,320x240,33333333,                 IMPLEMENTATION_DEFINED,176x144,33333333" />
+            <scaler.availableStallDurations value="                                                    BLOB,4096x3072,150000000,                                                    BLOB,2112x1568,33333333,                                                    BLOB,1920x1080,33333333,                                                    BLOB,1280x960,33333333,                                                    BLOB,1280x720,33333333,                                                    BLOB,640x480,33333333,                                                    BLOB,352x288,33333333,                                                    BLOB,320x240,33333333,                                                    BLOB,176x144,33333333" />
+            <sensor.info.activeArraySize value="0,0,4224,3136" />
+            <sensor.info.sensitivityRange value="32,2400" />
+            <sensor.info.exposureTimeRange value="100000,200000000" />
+            <sensor.info.maxFrameDuration value="200000000" />
+            <sensor.info.pixelArraySize value="4224x3136" />
+            <sensor.maxAnalogSensitivity value="2400" />
+            <colorCorrection.availableAberrationModes value="OFF" />
+            <control.availableModes value="AUTO" />
+            <control.aeAvailableAntibandingModes value="50HZ,60Hz" />
+            <control.aeAvailableModes value="ON" />
+            <control.aeLockAvailable value="FALSE" />
+            <control.aeCompensationRange value="0,0" />
+            <control.aeCompensationStep value="0,1" />
+            <control.afAvailableModes value="OFF" />
+            <control.availableEffects value="OFF" />
+            <control.awbAvailableModes value="AUTO,INCANDESCENT,FLUORESCENT,DAYLIGHT,CLOUDY_DAYLIGHT" />
+            <control.awbLockAvailable value="FALSE" />
+            <control.availableSceneModes value="DISABLED" />
+            <control.availableVideoStabilizationModes value="OFF" />
+            <control.maxRegions value="1,0,0" />
+            <lens.info.availableApertures value="2.0" />
+            <lens.info.availableFocalLengths value="2.04" />
+            <lens.info.availableOpticalStabilization value="OFF" />
+            <lens.info.hyperfocalDistance value="0.0" />
+            <lens.info.minimumFocusDistance value="0.0" />
+            <lens.facing value="FRONT" />
+            <request.maxNumOutputStreams value="1,2,1" />
+            <request.pipelineMaxDepth value="4" />
+            <request.maxNumInputStreams value="0" />
+            <request.partialResultCount value="1" />
+            <request.availableCapabilities value="BACKWARD_COMPATIBLE" />
+            <request.availableRequestKeys value="blackLevel.lock,                 colorCorrection.aberrationMode,                 colorCorrection.gains,                 colorCorrection.transform,                 control.aeAntibandingMode,                 control.aeExposureCompensation,                 control.aeLock,                 control.aeMode,                 control.aeTargetFpsRange,                 control.aePrecaptureTrigger,                 control.afMode,                 control.aeRegions,                 control.afRegions,                 control.afTrigger,                 control.awbLock,                 control.awbMode,                 control.captureIntent,                 control.effectMode,                 control.mode,                 control.sceneMode,                 control.videoStabilizationMode,                 edge.mode,                 flash.mode,                 jpeg.gpsLocation,                 jpeg.orientation,                 jpeg.quality,                 jpeg.thumbnailQuality,                 jpeg.thumbnailSize,                 lens.aperture,                 lens.focalLength,                 lens.opticalStabilizationMode,                 noiseReduction.mode,                 scaler.cropRegion,                 statistics.faceDetectMode,                 statistics.hotPixelMapMode,                 statistics.sceneFlicker,                 statistics.lensShadingMapMode                 " />
+            <request.availableResultKeys value="colorCorrection.mode,                 colorCorrection.transform,                 colorCorrection.gains,                 colorCorrection.aberrationCorrectionMode,                 control.aeAntibandingMode,                 control.aeExposureCompensation,                 control.aeLock,                 control.aeMode,                 control.aeTargetFpsRange,                 control.aePrecaptureTrigger,                 control.afMode,                 control.afRegions,                 control.afTrigger,                 control.awbLock,                 control.awbMode,                 control.captureIntent,                 control.effectMode,                 control.mode,                 control.sceneMode,                 control.videoStabilizationMode,                 control.aeState,                 control.afState,                 control.awbState,                 sync.frameNumber,                 edge.mode,                 flash.mode,                 jpeg.gpsLocation,                 jpeg.orientation,                 jpeg.quality,                 jpeg.thumbnailQuality,                 jpeg.thumbnailSize,                 lens.focalLength,                 lens.aperture,                 lens.opticalStabilizationMode,                 request.pipelineDepth,                 scaler.cropRegion,                 sensor.testPatternData,                 sensor.testPatternMode,                 sensor.timestamp,                 sensor.frameDuration,                 sensor.rollingShutterSkew,                 statistics.faceDetectMode,                 statistics.hotPixelMapMode,                 statistics.faces,                 noiseReduction.mode,                 statistics.sceneFlicker,                 statistics.lensShadingMapMode                 " />
+            <request.availableCharacteristicsKeys value="0" />
+            <scaler.availableMaxDigitalZoom value="4.0" />
+            <scaler.availableInputOutputFormatsMap value="IMPLEMENTATION_DEFINED,2,YCbCr_420_888,BLOB,YCbCr_420_888,2,YCbCr_420_888,BLOB" />
+            <scaler.croppingType value="CENTER_ONLY" />
+            <sensor.info.colorFilterArrangement value="BGGR" />
+            <sensor.info.physicalSize value="5.5,4.5" />
+            <sensor.info.whiteLevel value="0" />
+            <sensor.info.timestampSource value="UNKNOWN" />
+            <sensor.baseGainFactor value="0,1" />
+            <sensor.blackLevelPattern value="0,0,0,0" />
+            <sensor.orientation value="90" />
+            <sensor.profileHueSatMapDimensions value="0,0,0" />
+            <sensor.availableTestPatternModes value="OFF,COLOR_BARS" />
+            <info.supportedHardwareLevel value="LIMITED" />
+            <statistics.info.availableFaceDetectModes value="OFF" />
+            <statistics.info.histogramBucketCount value="0" />
+            <statistics.info.maxFaceCount value="0" />
+            <statistics.info.availableHotPixelMapModes value="OFF" />
+            <statistics.info.availableLensShadingMapModes value="OFF" />
+            <flash.colorTemperature value="0" />
+            <flash.info.available value="FALSE" />
+            <flash.info.chargeDuration value="1000000" />
+            <flash.maxEnergy value="10" />
+            <sync.maxLatency value="UNKNOWN" />
+            <reprocess.maxCaptureStall value="4" />
+            <edge.availableEdgeModes value="OFF,FAST,HIGH_QUALITY" />
+            <noiseReduction.availableNoiseReductionModes value="OFF,FAST,HIGH_QUALITY" />
+        </Android_metadata>
+        <Hal_tuning_RKISP1>
+            <supportTuningSize value="4224x3136,2112x1568" />
+            <forceAutoGenAndroidMetas value="true" />
+        </Hal_tuning_RKISP1>
+        <Sensor_info_RKISP1>
+            <sensorType value="SENSOR_TYPE_RAW" />
+            <frame.initialSkip value="0" />
+        </Sensor_info_RKISP1>
+    </Profiles>
+</CameraSettings>

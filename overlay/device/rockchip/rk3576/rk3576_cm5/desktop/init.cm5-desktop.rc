@@ -1,0 +1,10 @@
+# Engineering image only; provision once, then preserve user choices.
+service cm5-desktop-init /system/bin/sh /system_ext/bin/cm5-desktop-init.sh
+    user root
+    group root system shell
+    seclabel u:r:su:s0
+    disabled
+    oneshot
+
+on property:sys.boot_completed=1
+    start cm5-desktop-init

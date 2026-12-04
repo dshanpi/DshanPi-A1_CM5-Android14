@@ -1,0 +1,10 @@
+*.img
+*.img.gz
+*.raw
+*.yuv
+*.log
+*.exit
+__pycache__/
+out/
+output/
+*.partial

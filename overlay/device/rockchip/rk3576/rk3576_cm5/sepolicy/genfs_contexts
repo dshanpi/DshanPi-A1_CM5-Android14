@@ -1,0 +1,6 @@
+# CM5 carrier: PCF8563 on I2C4 and HUSB311 on I2C9.
+# Label the physical sysfs paths; /sys/class entries are symlinks.
+genfscon sysfs /devices/platform/2ac70000.i2c/i2c-4/4-0051/rtc u:object_r:sysfs_rtc:s0
+genfscon sysfs /devices/platform/2ae80000.i2c/i2c-9/9-004e/power_supply/tcpm-source-psy-9-004e u:object_r:sysfs_batteryinfo:s0
+genfscon sysfs /devices/platform/2ae80000.i2c/i2c-9/9-004e/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/2ac40000.i2c/i2c-1/1-0023/rk805-pwrkey.1.auto/wakeup u:object_r:sysfs_wakeup:s0
