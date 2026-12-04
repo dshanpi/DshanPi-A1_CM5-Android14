@@ -7,7 +7,7 @@
 | DP | 设备树、显示配置 | 未接显示器验证 |
 | GT911 | 已修正复位 GPIO 极性 | 新内核触摸交互待验收 |
 | OV13850 三摄 | 三路设备树、HAL profiles、Buildroot ISP39 IQ | m00 RAW 可捕获，Android 预览黑图未解决 |
-| AIC8800D80 Wi-Fi / Bluetooth | 驱动、固件、UART7 与 BSP 启动配置 | 有初始化测试；连接、配对、吞吐、稳定性仍待完整验收 |
+| AIC8800D80 Wi-Fi / Bluetooth | 驱动、固件、UART7 与 BSP 启动配置 | 深度休眠后失效；手动 SDIO 恢复后 Wi-Fi 联网及蓝牙 ON；配对、吞吐、稳定性待验收，见 [无线故障记录](RADIO.md) |
 | 双网口 | CM5 PHY ID 与双 MAC 配置 | Android 双口传输及稳定性待验收 |
 | 扬声器/耳机/麦克风 | CM5 音频路由 | 听音与实际收音待验收 |
 | NVMe、USB、TF、RTC、风扇、LED | 对应板级配置 | Android 整包逐项功能及休眠唤醒待验收 |

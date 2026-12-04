@@ -40,7 +40,7 @@ BUILD_NUMBER=cm5_20261204_r2 JOBS=8 BOARD_MODE=usb \
 | `third_party/smartdock/` | 固定版本的上游对应源码 |
 | `tools/camera/` | 传感器控制读取和彩条、CIF 原始帧诊断工具 |
 
-另见 [硬件状态](docs/HARDWARE.md)、[桌面说明](docs/DESKTOP.md)、[Buildroot ISP 来源](docs/ISP.md)。
+另见 [硬件状态](docs/HARDWARE.md)、[桌面说明](docs/DESKTOP.md)、[Buildroot ISP 来源](docs/ISP.md)、[无线休眠故障与恢复](docs/RADIO.md)。
 
 ## 许可证
 
