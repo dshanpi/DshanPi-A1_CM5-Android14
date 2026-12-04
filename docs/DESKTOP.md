@@ -56,6 +56,9 @@ R4 源码新增平台签名的 `CM5Display` 系统应用。R3 及更早发布镜
 | 缩放确认 | 266 dpi 保存，控制器进程重新启动后保留 |
 | 分辨率超时 | 手动 1920×1080 @ 60 Hz 实际生效，超时恢复 2560×1440 @ 60 Hz |
 | 未确认时进程重启 | 恢复原分辨率，保留先前已确认的外屏缩放 |
+| 实际固件资源重载 | 临时挂载本次生成的 vendor framework RRO，重启 Android framework 后内屏自动启动 Smart Dock、HDMI 自动启动 CM5 HOME |
+
+SDK 将 `DEVICE_PACKAGE_OVERLAYS` 编译为 `vendor/overlay/framework-res__auto_generated_rro_vendor.apk`，因此包内校验检查这份实际 RRO，不能只检查原始 `framework-res.apk`。仅通过 shell 创建的动态资源覆盖不能代替该项启动验证。
 
 整包冷启动、首次启动设置入口、HDMI 物理拔插、外屏输入法和多应用长期使用仍需完整固件验收。用户本轮选择只测试 HDMI，DP 接口没有连接实测，不将共用代码适配写成 DP 验收通过。
 

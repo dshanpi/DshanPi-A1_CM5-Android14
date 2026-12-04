@@ -167,9 +167,12 @@ if a.installed_root:
         for token in ('org.dshanpi.display', 'SECONDARY_HOME', 'DisplaySettingsActivity',
                       'MODIFY_USER_PREFERRED_DISPLAY_MODE', 'INTERNAL_SYSTEM_WINDOW'):
             record(f'display APK manifest {token}', token in manifest_dump, True)
+        # This SDK enforces framework DEVICE_PACKAGE_OVERLAYS as a generated vendor RRO.
         resource_dump = subprocess.check_output([str(aapt), 'dump', 'resources',
-                            str(root / 'system/framework/framework-res.apk')], text=True)
+                            str(root / 'vendor/overlay/framework-res__auto_generated_rro_vendor.apk')], text=True)
         record('framework secondary launcher package', '"org.dshanpi.display"' in resource_dump, True)
+        section = resource_dump.split('bool/config_useSystemProvidedLauncherForSecondary\n')[1].split('resource ')[0]
+        record('framework secondary launcher enabled', '() true' in section, True)
 
 a.output.parent.mkdir(parents=True, exist_ok=True)
 a.output.write_text(json.dumps({'scope': 'static only; hardware untested', 'dtb': str(a.dtb),
