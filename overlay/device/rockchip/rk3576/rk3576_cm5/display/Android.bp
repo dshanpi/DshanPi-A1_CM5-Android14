@@ -1,0 +1,8 @@
+android_app {
+    name: "CM5Display",
+    srcs: ["src/**/*.java"],
+    platform_apis: true,
+    certificate: "platform",
+    system_ext_specific: true,
+    optimize: { enabled: false },
+}

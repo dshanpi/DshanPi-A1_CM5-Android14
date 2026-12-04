@@ -1,5 +1,5 @@
 # CM5-specific integration, without changing other RK3576 products.
-PRODUCT_PACKAGES += CM5SmartDock
+PRODUCT_PACKAGES += CM5SmartDock CM5Display
 # This SDK ships the XML without a matching prebuilt module.
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.software.freeform_window_management.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/android.software.freeform_window_management.xml

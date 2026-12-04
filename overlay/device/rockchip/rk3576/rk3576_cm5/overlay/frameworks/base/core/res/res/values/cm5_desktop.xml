@@ -3,4 +3,6 @@
     <bool name="config_freeformWindowManagement">true</bool>
     <bool name="config_supportsMultiWindow">true</bool>
     <bool name="config_supportsMultiDisplay">true</bool>
+    <bool name="config_useSystemProvidedLauncherForSecondary">true</bool>
+    <string name="config_secondaryHomePackage" translatable="false">org.dshanpi.display</string>
 </resources>

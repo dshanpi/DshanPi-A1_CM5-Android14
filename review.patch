@@ -2887,9 +2887,9 @@
 +        </Sensor_info_RKISP1>
 +    </Profiles>
 +</CameraSettings>
-Binary overlay: device/rockchip/rk3576/rk3576_cm5/config.cfg SHA256 9c13ad760d66367d3d106d094903dde97cfcf2fd7b3b63638ccd4c092d1374cd
-Binary overlay: device/rockchip/rk3576/rk3576_cm5/config.cfg_ab SHA256 7e4f629f40e3500be3873c64b1eaf9efab7e0f1cc4ba3de29a3613b03caa6ae8
-Binary overlay: device/rockchip/rk3576/rk3576_cm5/config.cfg_ab_gki SHA256 d400fbfc68de33e04573aa119d135a7b4534a1991bfc56d331b64ec80504ef26
+Binary file device/rockchip/rk3576/rk3576_cm5/config.cfg: see source-manifest.json and overlay/.
+Binary file device/rockchip/rk3576/rk3576_cm5/config.cfg_ab: see source-manifest.json and overlay/.
+Binary file device/rockchip/rk3576/rk3576_cm5/config.cfg_ab_gki: see source-manifest.json and overlay/.
 --- /dev/null
 +++ b/device/rockchip/rk3576/rk3576_cm5/desktop/Android.mk
 @@ -0,0 +1,16 @@
@@ -3586,7 +3586,7 @@ Binary overlay: device/rockchip/rk3576/rk3576_cm5/config.cfg_ab_gki SHA256 d400f
 +the library.  If this is what you want to do, use the GNU Lesser General
 +Public License instead of this License.  But first, please read
 +<https://www.gnu.org/licenses/why-not-lgpl.html>.
-Binary overlay: device/rockchip/rk3576/rk3576_cm5/desktop/SmartDock-1.15.0.apk SHA256 c7c3231431fac5120012d269cfbdff80a28a38230a6980b0f9b5157a8e8b02ea
+Binary file device/rockchip/rk3576/rk3576_cm5/desktop/SmartDock-1.15.0.apk: see source-manifest.json and overlay/.
 --- /dev/null
 +++ b/device/rockchip/rk3576/rk3576_cm5/desktop/cm5-desktop-init.sh
 @@ -0,0 +1,72 @@
@@ -3666,7 +3666,7 @@ Binary overlay: device/rockchip/rk3576/rk3576_cm5/desktop/SmartDock-1.15.0.apk S
 +++ b/device/rockchip/rk3576/rk3576_cm5/desktop/desktop.mk
 @@ -0,0 +1,19 @@
 +# CM5-specific integration, without changing other RK3576 products.
-+PRODUCT_PACKAGES += CM5SmartDock
++PRODUCT_PACKAGES += CM5SmartDock CM5Display
 +# This SDK ships the XML without a matching prebuilt module.
 +PRODUCT_COPY_FILES += \
 +    frameworks/native/data/etc/android.software.freeform_window_management.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/android.software.freeform_window_management.xml
@@ -3928,12 +3928,14 @@ Binary overlay: device/rockchip/rk3576/rk3576_cm5/desktop/SmartDock-1.15.0.apk S
 +也就是说，只要将需要升级的loader，以以RK*Loader*.bin格式命名，然后放到该目录下，就可实现loader升级功能。
 --- /dev/null
 +++ b/device/rockchip/rk3576/rk3576_cm5/overlay/frameworks/base/core/res/res/values/cm5_desktop.xml
-@@ -0,0 +1,6 @@
+@@ -0,0 +1,8 @@
 +<?xml version="1.0" encoding="utf-8"?>
 +<resources>
 +    <bool name="config_freeformWindowManagement">true</bool>
 +    <bool name="config_supportsMultiWindow">true</bool>
 +    <bool name="config_supportsMultiDisplay">true</bool>
++    <bool name="config_useSystemProvidedLauncherForSecondary">true</bool>
++    <string name="config_secondaryHomePackage" translatable="false">org.dshanpi.display</string>
 +</resources>
 --- /dev/null
 +++ b/device/rockchip/rk3576/rk3576_cm5/rk3576_cm5.mk
@@ -17823,3 +17825,524 @@ Binary overlay: device/rockchip/rk3576/rk3576_cm5/desktop/SmartDock-1.15.0.apk S
  include $(BUILD_SHARED_LIBRARY)
 +
 +endif # CM5 Buildroot ISP bridge
+--- /dev/null
++++ b/device/rockchip/rk3576/rk3576_cm5/display/Android.bp
+@@ -0,0 +1,8 @@
++android_app {
++    name: "CM5Display",
++    srcs: ["src/**/*.java"],
++    platform_apis: true,
++    certificate: "platform",
++    system_ext_specific: true,
++    optimize: { enabled: false },
++}
+--- /dev/null
++++ b/device/rockchip/rk3576/rk3576_cm5/display/AndroidManifest.xml
+@@ -0,0 +1,38 @@
++<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.dshanpi.display">
++    <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" />
++    <uses-permission android:name="android.permission.MODIFY_USER_PREFERRED_DISPLAY_MODE" />
++    <uses-permission android:name="android.permission.INTERNAL_SYSTEM_WINDOW" />
++    <uses-permission android:name="android.permission.MANAGE_ACTIVITY_TASKS" />
++    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
++    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
++    <application android:name=".DisplayApplication" android:persistent="true"
++        android:label="CM5 显示设置" android:theme="@android:style/Theme.Material.NoActionBar"
++        android:allowBackup="false" android:supportsRtl="true">
++        <activity android:name=".DisplaySettingsActivity" android:exported="true" android:resizeableActivity="true">
++            <intent-filter>
++                <action android:name="android.intent.action.MAIN" />
++                <category android:name="android.intent.category.LAUNCHER" />
++            </intent-filter>
++            <intent-filter>
++                <action android:name="com.android.settings.action.IA_SETTINGS" />
++            </intent-filter>
++            <meta-data android:name="com.android.settings.category" android:value="com.android.settings.category.ia.display" />
++        </activity>
++        <activity android:name=".ExternalHomeActivity" android:exported="true" android:resizeableActivity="true"
++            android:launchMode="standard" android:taskAffinity="org.dshanpi.display.home"
++            android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|density">
++            <intent-filter>
++                <action android:name="android.intent.action.MAIN" />
++                <category android:name="android.intent.category.SECONDARY_HOME" />
++                <category android:name="android.intent.category.DEFAULT" />
++            </intent-filter>
++        </activity>
++        <service android:name=".DisplayService" android:exported="false" />
++        <receiver android:name=".BootReceiver" android:exported="false">
++            <intent-filter>
++                <action android:name="android.intent.action.BOOT_COMPLETED" />
++                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
++            </intent-filter>
++        </receiver>
++    </application>
++</manifest>
+--- /dev/null
++++ b/device/rockchip/rk3576/rk3576_cm5/display/src/org/dshanpi/display/BootReceiver.java
+@@ -0,0 +1,11 @@
++package org.dshanpi.display;
++
++import android.content.BroadcastReceiver;
++import android.content.Context;
++import android.content.Intent;
++
++public class BootReceiver extends BroadcastReceiver {
++    @Override public void onReceive(Context context, Intent intent) {
++        context.startService(new Intent(context, DisplayService.class));
++    }
++}
+--- /dev/null
++++ b/device/rockchip/rk3576/rk3576_cm5/display/src/org/dshanpi/display/DisplayApplication.java
+@@ -0,0 +1,8 @@
++package org.dshanpi.display;
++
++import android.app.Application;
++
++/** A system-only persistent process restores unconfirmed changes even after a process crash. */
++public class DisplayApplication extends Application {
++    @Override public void onCreate() { super.onCreate(); DisplayController.get(this); }
++}
+--- /dev/null
++++ b/device/rockchip/rk3576/rk3576_cm5/display/src/org/dshanpi/display/DisplayController.java
+@@ -0,0 +1,186 @@
++package org.dshanpi.display;
++
++import android.app.ActivityOptions;
++import android.content.Context;
++import android.content.Intent;
++import android.content.SharedPreferences;
++import android.hardware.display.DisplayManager;
++import android.os.Handler;
++import android.os.Looper;
++import android.os.RemoteException;
++import android.os.SystemClock;
++import android.os.UserHandle;
++import android.provider.Settings;
++import android.util.Log;
++import android.view.Display;
++import android.view.IWindowManager;
++import android.view.WindowManagerGlobal;
++import java.util.ArrayList;
++import java.util.List;
++
++/** All saved state is keyed by Display unique ID, never by a transient logical display number. */
++final class DisplayController implements DisplayManager.DisplayListener {
++    static final String TAG = "CM5Display";
++    private static DisplayController instance;
++    final Context context;
++    final DisplayManager dm;
++    final IWindowManager wm = WindowManagerGlobal.getWindowManagerService();
++    final Handler handler = new Handler(Looper.getMainLooper());
++    final SharedPreferences prefs;
++    final List<Runnable> observers = new ArrayList<>();
++    String pendingId;
++    String pendingMode;
++    int pendingDensity = -1;
++    long deadline;
++    String error = "";
++    private final Runnable timeout = () -> rollback();
++
++    static synchronized DisplayController get(Context context) {
++        if (instance == null) instance = new DisplayController(context.getApplicationContext());
++        return instance;
++    }
++
++    private DisplayController(Context ctx) {
++        context = ctx;
++        dm = ctx.getSystemService(DisplayManager.class);
++        prefs = ctx.getSharedPreferences("displays", Context.MODE_PRIVATE);
++        // A killed process or a power loss must never commit a mode that was not confirmed.
++        recoverPending();
++        Settings.Global.putInt(ctx.getContentResolver(), "enable_freeform_support", 1);
++        Settings.Global.putInt(ctx.getContentResolver(), "force_desktop_mode_on_external_displays", 1);
++        dm.registerDisplayListener(this, handler);
++        for (Display d : screens()) configure(d);
++    }
++
++    List<Display> screens() {
++        List<Display> result = new ArrayList<>();
++        for (Display d : dm.getDisplays()) {
++            if (d.getType() == Display.TYPE_INTERNAL || d.getType() == Display.TYPE_EXTERNAL) result.add(d);
++        }
++        return result;
++    }
++    Display find(String uniqueId) {
++        for (Display d : screens()) if (d.getUniqueId().equals(uniqueId)) return d;
++        return null;
++    }
++    static String title(Display d) {
++        return d.getDisplayId() == Display.DEFAULT_DISPLAY ? "内置屏幕" : d.getName();
++    }
++    static String encode(Display.Mode m) {
++        return m == null ? "auto" : m.getPhysicalWidth() + "x" + m.getPhysicalHeight() + "@" + m.getRefreshRate();
++    }
++    static String label(Display.Mode m) {
++        return m.getPhysicalWidth() + " × " + m.getPhysicalHeight() + "  ·  "
++            + String.format(java.util.Locale.ROOT, "%.2f Hz", m.getRefreshRate());
++    }
++    Display.Mode match(Display d, String mode) {
++        for (Display.Mode m : d.getSupportedModes()) if (encode(m).equals(mode)) return m;
++        return null;
++    }
++    String savedMode(Display d) { return prefs.getString(d.getUniqueId() + ".mode", "auto"); }
++    int density(Display d) throws RemoteException { return wm.getBaseDisplayDensity(d.getDisplayId()); }
++    int baseDensity(Display d) throws RemoteException { return wm.getInitialDisplayDensity(d.getDisplayId()); }
++
++    void applyMode(Display d, String value) {
++        Display.Mode mode = match(d, value);
++        if (mode == null) {
++            d.clearUserPreferredDisplayMode();
++            mode = d.getSystemPreferredDisplayMode();
++            // Rockchip HWC exposes the EDID preferred mode first when boot-mode support is absent.
++            if (mode == null && d.getSupportedModes().length > 0) mode = d.getSupportedModes()[0];
++        }
++        if (mode != null) d.setUserPreferredDisplayMode(mode);
++    }
++    void applyDensity(Display d, int dpi) throws RemoteException {
++        if (dpi <= 0) wm.clearForcedDisplayDensityForUser(d.getDisplayId(), UserHandle.myUserId());
++        else wm.setForcedDisplayDensityForUser(d.getDisplayId(), dpi, UserHandle.myUserId());
++    }
++    private void configure(Display d) {
++        try {
++            if (d.getType() == Display.TYPE_EXTERNAL) {
++                wm.setShouldShowSystemDecors(d.getDisplayId(), true);
++                wm.setWindowingMode(d.getDisplayId(), 5 /* FREEFORM */);
++                wm.setDisplayImePolicy(d.getDisplayId(), 0 /* LOCAL */);
++                applyMode(d, savedMode(d));
++            }
++            String key = d.getUniqueId() + ".density";
++            if (prefs.contains(key)) applyDensity(d, prefs.getInt(key, 0));
++        } catch (Exception e) { failed(e); }
++    }
++    void preview(Display d, String mode, int dpi) throws RemoteException {
++        if (pendingId != null) rollback();
++        if (!d.isValid() || find(d.getUniqueId()) == null) throw new IllegalStateException("屏幕已断开");
++        pendingId = d.getUniqueId();
++        pendingMode = mode;
++        pendingDensity = dpi;
++        // Capture the effective setting before making either change, synchronously on disk.
++        if (!prefs.edit().putString("pending.id", pendingId)
++                .putString("pending.oldMode", encode(d.getUserPreferredDisplayMode()))
++                .putInt("pending.oldDensity", density(d)).commit()) {
++            pendingId = null;
++            throw new IllegalStateException("无法保存恢复配置，未更改显示设置");
++        }
++        deadline = SystemClock.elapsedRealtime() + 20000;
++        handler.postDelayed(timeout, 20000);
++        try {
++            if (mode != null) applyMode(d, mode);
++            if (dpi >= 0) applyDensity(d, dpi);
++            changed();
++        } catch (Exception e) { rollback(); throw e; }
++    }
++    void confirm() {
++        if (pendingId == null) return;
++        SharedPreferences.Editor edit = prefs.edit();
++        if (pendingMode != null) edit.putString(pendingId + ".mode", pendingMode);
++        if (pendingDensity >= 0) edit.putInt(pendingId + ".density", pendingDensity);
++        if (!edit.remove("pending.id").remove("pending.oldMode").remove("pending.oldDensity").commit()) {
++            rollback(); return;
++        }
++        pendingId = null;
++        handler.removeCallbacks(timeout);
++        changed();
++    }
++    private void recoverPending() {
++        String id = prefs.getString("pending.id", null);
++        if (id == null) return;
++        Display d = find(id);
++        if (d == null) {
++            // The committed mode is already unchanged. Preserve a previously unmanaged density
++            // for reconnection before another screen starts a preview and replaces the journal.
++            SharedPreferences.Editor edit = prefs.edit();
++            if (!prefs.contains(id + ".density")) edit.putInt(id + ".density", prefs.getInt("pending.oldDensity", 0));
++            edit.remove("pending.id").remove("pending.oldMode").remove("pending.oldDensity").commit();
++            return;
++        }
++        try {
++            applyMode(d, prefs.getString("pending.oldMode", "auto"));
++            applyDensity(d, prefs.getInt("pending.oldDensity", 0));
++            prefs.edit().remove("pending.id").remove("pending.oldMode").remove("pending.oldDensity").commit();
++        } catch (Exception e) { failed(e); }
++    }
++    void rollback() {
++        recoverPending();
++        pendingId = null;
++        handler.removeCallbacks(timeout);
++        changed();
++    }
++    void showHome(Display d) {
++        Intent intent = new Intent(Intent.ACTION_MAIN);
++        if (d.getDisplayId() == Display.DEFAULT_DISPLAY) intent.addCategory(Intent.CATEGORY_HOME);
++        else intent.setClass(context, ExternalHomeActivity.class).addCategory(Intent.CATEGORY_SECONDARY_HOME);
++        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
++        ActivityOptions opts = ActivityOptions.makeBasic().setLaunchDisplayId(d.getDisplayId());
++        opts.setLaunchWindowingMode(1);
++        context.startActivity(intent, opts.toBundle());
++    }
++    void failed(Exception e) { error = e.getMessage() == null ? e.toString() : e.getMessage(); Log.e(TAG, error, e); }
++    void changed() { for (Runnable observer : new ArrayList<>(observers)) observer.run(); }
++    @Override public void onDisplayAdded(int id) {
++        recoverPending();
++        Display d = dm.getDisplay(id);
++        if (d != null && (d.getType() == Display.TYPE_EXTERNAL || d.getType() == Display.TYPE_INTERNAL)) configure(d);
++        changed();
++    }
++    @Override public void onDisplayRemoved(int id) { if (pendingId != null && find(pendingId) == null) rollback(); changed(); }
++    @Override public void onDisplayChanged(int id) { changed(); }
++}
+--- /dev/null
++++ b/device/rockchip/rk3576/rk3576_cm5/display/src/org/dshanpi/display/DisplayService.java
+@@ -0,0 +1,12 @@
++package org.dshanpi.display;
++
++import android.app.Service;
++import android.content.Intent;
++import android.os.IBinder;
++
++/** Keeps the rollback timer independent of Activity recreation during density/mode changes. */
++public class DisplayService extends Service {
++    @Override public void onCreate() { super.onCreate(); DisplayController.get(this); }
++    @Override public int onStartCommand(Intent intent, int flags, int id) { return START_STICKY; }
++    @Override public IBinder onBind(Intent intent) { return null; }
++}
+--- /dev/null
++++ b/device/rockchip/rk3576/rk3576_cm5/display/src/org/dshanpi/display/DisplaySettingsActivity.java
+@@ -0,0 +1,159 @@
++package org.dshanpi.display;
++
++import android.app.Activity;
++import android.app.AlertDialog;
++import android.content.Intent;
++import android.os.Bundle;
++import android.os.Handler;
++import android.os.SystemClock;
++import android.view.Display;
++import android.view.View;
++import android.widget.Button;
++import android.widget.LinearLayout;
++import android.widget.ScrollView;
++import android.widget.TextView;
++import java.util.ArrayList;
++import java.util.List;
++
++public class DisplaySettingsActivity extends Activity {
++    private DisplayController controller;
++    private LinearLayout content;
++    private String selected;
++    private TextView status;
++    private AlertDialog confirmation;
++    private final Handler handler = new Handler();
++    private final Runnable observer = this::refresh;
++    private final Runnable tick = new Runnable() {
++        @Override public void run() {
++            if (controller.pendingId != null) {
++                if (confirmation == null) {
++                    confirmation = new AlertDialog.Builder(DisplaySettingsActivity.this)
++                        .setTitle("保留显示设置？")
++                        .setMessage("")
++                        .setPositiveButton("保留", (dialog, which) -> controller.confirm())
++                        .setNegativeButton("恢复", (dialog, which) -> controller.rollback())
++                        .setOnCancelListener(dialog -> controller.rollback()).create();
++                    confirmation.setOnDismissListener(dialog -> confirmation = null);
++                    confirmation.show();
++                }
++                long seconds = Math.max(0, (controller.deadline - SystemClock.elapsedRealtime() + 999) / 1000);
++                confirmation.setMessage("请确认目标屏幕画面正常。" + seconds + " 秒后自动恢复。");
++            } else if (confirmation != null) confirmation.dismiss();
++            handler.postDelayed(this, 1000);
++        }
++    };
++    @Override public void onCreate(Bundle state) {
++        super.onCreate(state);
++        controller = DisplayController.get(this);
++        startService(new Intent(this, DisplayService.class));
++        selected = state == null ? getDisplay().getUniqueId() : state.getString("selected");
++        build();
++    }
++    private int dp(int value) { return Math.round(value * getResources().getDisplayMetrics().density); }
++    private TextView text(String value, int size) {
++        TextView view = new TextView(this); view.setText(value); view.setTextSize(size);
++        view.setPadding(0, dp(8), 0, dp(8)); content.addView(view); return view;
++    }
++    private void button(String label, View.OnClickListener listener) {
++        Button button = new Button(this); button.setText(label); button.setAllCaps(false);
++        button.setMinHeight(dp(48)); button.setOnClickListener(listener); content.addView(button);
++    }
++    private Display current() { return controller.find(selected); }
++    private void build() {
++        ScrollView scroll = new ScrollView(this);
++        content = new LinearLayout(this); content.setOrientation(LinearLayout.VERTICAL);
++        content.setPadding(dp(24), dp(16), dp(24), dp(24)); scroll.addView(content); setContentView(scroll);
++        text("显示与桌面", 28);
++        text("选择屏幕后，单独调整输出分辨率和界面大小。", 16);
++        Display display = current();
++        if (display == null && !controller.screens().isEmpty()) {
++            display = controller.screens().get(0); selected = display.getUniqueId();
++        }
++        button("选择屏幕 · " + (display == null ? "未连接" : DisplayController.title(display)), v -> selectScreen());
++        status = text("", 16);
++        button("分辨率与刷新率", v -> selectMode());
++        button("界面缩放", v -> selectDensity());
++        button("打开此屏幕桌面", v -> {
++            Display d = current(); if (d != null) run(() -> controller.showHome(d));
++        });
++        text("外接屏采用独立桌面，应用从所在屏幕打开。鼠标由系统桌面模式分配到外屏，内屏仍可触摸操作。", 15);
++        text("断开外屏后，Android 将可保留的应用任务移回内屏。屏幕排列与连续跨屏拖动不在本版功能内。", 15);
++        refresh();
++    }
++    private void refresh() {
++        Display d = current();
++        if (status == null) return;
++        if (d == null) { status.setText("该屏幕已断开，请重新选择屏幕。"); return; }
++        try {
++            String mode = controller.savedMode(d);
++            status.setText(DisplayController.title(d) + "\n当前输出  " + DisplayController.label(d.getMode())
++                + "\n分辨率策略  " + (mode.equals("auto") ? "自动（显示器首选）" : mode)
++                + "\n界面密度  " + controller.density(d) + " dpi"
++                + (d.getSupportedModes().length == 1 ? "\n此屏幕当前仅提供一种输出模式。" : "")
++                + (controller.error.isEmpty() ? "" : "\n" + controller.error));
++        } catch (Exception e) { status.setText("无法读取显示状态：" + e.getMessage()); }
++    }
++    private void selectScreen() {
++        List<Display> displays = controller.screens();
++        String[] labels = new String[displays.size()];
++        for (int i = 0; i < labels.length; i++) labels[i] = DisplayController.title(displays.get(i))
++            + " · " + DisplayController.label(displays.get(i).getMode());
++        new AlertDialog.Builder(this).setTitle("选择屏幕").setItems(labels, (dialog, which) -> {
++            selected = displays.get(which).getUniqueId(); build();
++        }).setNegativeButton("取消", null).show();
++    }
++    private void selectMode() {
++        Display d = current(); if (d == null) return;
++        if (d.getType() != Display.TYPE_EXTERNAL) {
++            new AlertDialog.Builder(this).setMessage("内置屏幕使用面板固定时序，请用界面缩放调整显示大小。")
++                .setPositiveButton("确定", null).show(); return;
++        }
++        List<String> values = new ArrayList<>(); List<String> labels = new ArrayList<>();
++        values.add("auto"); labels.add("自动 · 显示器首选模式");
++        for (Display.Mode mode : d.getSupportedModes()) {
++            if (!values.contains(DisplayController.encode(mode))) {
++                values.add(DisplayController.encode(mode)); labels.add(DisplayController.label(mode));
++            }
++        }
++        new AlertDialog.Builder(this).setTitle("分辨率与刷新率")
++            .setSingleChoiceItems(labels.toArray(new String[0]), values.indexOf(controller.savedMode(d)), (dialog, which) -> {
++                dialog.dismiss(); run(() -> controller.preview(d, values.get(which), -1));
++            }).setNegativeButton("取消", null).show();
++    }
++    private void selectDensity() {
++        Display d = current(); if (d == null) return;
++        run(() -> {
++            int initial = controller.baseDensity(d);
++            int[] percentages = {75, 100, 125, 150, 175, 200};
++            List<Integer> values = new ArrayList<>(); List<String> labels = new ArrayList<>();
++            values.add(0); labels.add("系统默认 · " + initial + " dpi");
++            for (int percent : percentages) {
++                int dpi = Math.round(initial * percent / 100f);
++                // Keep enough logical space to render and operate the settings page.
++                if (dpi >= 120 && Math.min(d.getMode().getPhysicalWidth(), d.getMode().getPhysicalHeight()) * 160 / dpi >= 320) {
++                    values.add(dpi); labels.add(percent + "% · " + dpi + " dpi");
++                }
++            }
++            new AlertDialog.Builder(this).setTitle("界面缩放 · 数值越大，文字和图标越大")
++                .setItems(labels.toArray(new String[0]), (dialog, which) ->
++                    run(() -> controller.preview(d, null, values.get(which))))
++                .setNegativeButton("取消", null).show();
++        });
++    }
++    interface Action { void run() throws Exception; }
++    private void run(Action action) {
++        try { controller.error = ""; action.run(); }
++        catch (Exception e) {
++            controller.failed(e);
++            new AlertDialog.Builder(this).setTitle("未能应用设置").setMessage(controller.error).setPositiveButton("确定", null).show();
++        }
++        refresh();
++    }
++    @Override protected void onStart() { super.onStart(); controller.observers.add(observer); handler.post(tick); refresh(); }
++    @Override protected void onStop() {
++        controller.observers.remove(observer); handler.removeCallbacks(tick);
++        if (confirmation != null) { confirmation.setOnCancelListener(null); confirmation.dismiss(); }
++        super.onStop();
++    }
++    @Override protected void onSaveInstanceState(Bundle out) { out.putString("selected", selected); super.onSaveInstanceState(out); }
++}
+--- /dev/null
++++ b/device/rockchip/rk3576/rk3576_cm5/display/src/org/dshanpi/display/ExternalHomeActivity.java
+@@ -0,0 +1,75 @@
++package org.dshanpi.display;
++
++import android.app.Activity;
++import android.app.ActivityOptions;
++import android.content.ComponentName;
++import android.content.Intent;
++import android.content.pm.ResolveInfo;
++import android.content.res.Configuration;
++import android.graphics.Rect;
++import android.graphics.drawable.Drawable;
++import android.os.Bundle;
++import android.view.Display;
++import android.view.View;
++import android.widget.Button;
++import android.widget.GridLayout;
++import android.widget.LinearLayout;
++import android.widget.ScrollView;
++import android.widget.TextView;
++import android.widget.Toast;
++import java.util.Collections;
++import java.util.List;
++
++/** Each display has its own Home instance. Launch options always use that instance's display. */
++public class ExternalHomeActivity extends Activity {
++    private boolean windowed = true;
++    private int dp(int value) { return Math.round(value * getResources().getDisplayMetrics().density); }
++    @Override public void onCreate(Bundle state) { super.onCreate(state); build(); }
++    @Override public void onConfigurationChanged(Configuration config) { super.onConfigurationChanged(config); build(); }
++    @Override protected void onResume() { super.onResume(); build(); }
++    private void build() {
++        LinearLayout root = new LinearLayout(this); root.setOrientation(LinearLayout.VERTICAL);
++        root.setPadding(dp(24), dp(16), dp(24), dp(16)); setContentView(root);
++        LinearLayout toolbar = new LinearLayout(this); root.addView(toolbar);
++        TextView heading = new TextView(this); heading.setText("CM5 桌面  ·  " + getDisplay().getName());
++        heading.setTextSize(24); heading.setPadding(0, dp(8), dp(12), dp(12));
++        toolbar.addView(heading, new LinearLayout.LayoutParams(0, -2, 1));
++        Button setting = new Button(this); setting.setText("显示设置"); toolbar.addView(setting);
++        setting.setOnClickListener(v -> launch(new Intent(this, DisplaySettingsActivity.class)));
++        Button mode = new Button(this); mode.setText(windowed ? "以窗口打开" : "以全屏打开"); toolbar.addView(mode);
++        mode.setOnClickListener(v -> { windowed = !windowed; mode.setText(windowed ? "以窗口打开" : "以全屏打开"); });
++        ScrollView scroll = new ScrollView(this); root.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
++        GridLayout grid = new GridLayout(this); scroll.addView(grid);
++        int columns = Math.max(2, getResources().getConfiguration().screenWidthDp / 170);
++        grid.setColumnCount(columns);
++        Intent query = new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER);
++        List<ResolveInfo> apps = getPackageManager().queryIntentActivities(query, 0);
++        Collections.sort(apps, new ResolveInfo.DisplayNameComparator(getPackageManager()));
++        for (ResolveInfo app : apps) {
++            Button item = new Button(this); item.setAllCaps(false); item.setText(app.loadLabel(getPackageManager()));
++            item.setMaxLines(2); item.setTextSize(14); item.setPadding(dp(8), dp(12), dp(8), dp(8));
++            Drawable icon = app.loadIcon(getPackageManager()); icon.setBounds(0, 0, dp(40), dp(40));
++            item.setCompoundDrawables(null, icon, null, null); item.setCompoundDrawablePadding(dp(8));
++            GridLayout.LayoutParams lp = new GridLayout.LayoutParams(); lp.width = dp(154); lp.height = dp(112);
++            lp.setMargins(dp(4), dp(4), dp(4), dp(4)); grid.addView(item, lp);
++            item.setOnClickListener(v -> launch(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
++                .setComponent(new ComponentName(app.activityInfo.packageName, app.activityInfo.name))));
++        }
++        TextView help = new TextView(this); help.setText("应用在此屏幕打开  ·  Tab / 方向键选择，Enter 打开  ·  不兼容窗口的应用可切换为全屏");
++        help.setPadding(0, dp(12), 0, 0); root.addView(help);
++    }
++    private void launch(Intent intent) {
++        try {
++            Display display = getDisplay();
++            ActivityOptions options = ActivityOptions.makeBasic().setLaunchDisplayId(display.getDisplayId());
++            options.setLaunchWindowingMode(windowed ? 5 : 1);
++            if (windowed) {
++                Rect bounds = getWindowManager().getMaximumWindowMetrics().getBounds();
++                options.setLaunchBounds(new Rect(bounds.width() / 10, bounds.height() / 10,
++                    bounds.width() * 9 / 10, bounds.height() * 9 / 10));
++            }
++            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
++            startActivity(intent, options.toBundle());
++        } catch (Exception e) { Toast.makeText(this, "无法打开应用：" + e.getMessage(), Toast.LENGTH_LONG).show(); }
++    }
++}

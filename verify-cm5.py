@@ -158,6 +158,18 @@ if a.installed_root:
         identical('freeform feature installed',
                   a.sdk / 'frameworks/native/data/etc/android.software.freeform_window_management.xml',
                   root / 'system/etc/permissions/android.software.freeform_window_management.xml')
+    if (product / 'display/Android.bp').is_file():
+        apk = root / 'system_ext/app/CM5Display/CM5Display.apk'
+        record('display controller installed', apk.is_file(), True)
+        aapt = a.sdk / 'out/host/linux-x86/bin/aapt2'
+        manifest_dump = subprocess.check_output([str(aapt), 'dump', 'xmltree', str(apk),
+                                                '--file', 'AndroidManifest.xml'], text=True)
+        for token in ('org.dshanpi.display', 'SECONDARY_HOME', 'DisplaySettingsActivity',
+                      'MODIFY_USER_PREFERRED_DISPLAY_MODE', 'INTERNAL_SYSTEM_WINDOW'):
+            record(f'display APK manifest {token}', token in manifest_dump, True)
+        resource_dump = subprocess.check_output([str(aapt), 'dump', 'resources',
+                            str(root / 'system/framework/framework-res.apk')], text=True)
+        record('framework secondary launcher package', '"org.dshanpi.display"' in resource_dump, True)
 
 a.output.parent.mkdir(parents=True, exist_ok=True)
 a.output.write_text(json.dumps({'scope': 'static only; hardware untested', 'dtb': str(a.dtb),

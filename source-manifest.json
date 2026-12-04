@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-04T11:07:41.807722+00:00",
+  "generated_utc": "2026-12-04T13:38:12.948258+00:00",
   "product": "rk3576_cm5-userdebug",
   "sdk_baselines": {
     "kernel-6.1": "f86c4ed133aa76c46110bfba546107b79577a2be",
@@ -181,8 +181,11 @@
     {
       "path": "device/rockchip/rk3576/rk3576_cm5/desktop/desktop.mk",
       "mode": 436,
-      "sha256": "0be6b4226d3705cc710625e5b877c72a55085ceeeb535c936d2adb45c25f5e8a",
-      "baseline_sha256": null
+      "sha256": "a161a016c566ceaf133bea3a1bc48bd811b8ff92622c7afbddb0046c7e6e204c",
+      "baseline_sha256": null,
+      "previous_sha256": [
+        "0be6b4226d3705cc710625e5b877c72a55085ceeeb535c936d2adb45c25f5e8a"
+      ]
     },
     {
       "path": "device/rockchip/rk3576/rk3576_cm5/desktop/init.cm5-desktop.rc",
@@ -229,8 +232,11 @@
     {
       "path": "device/rockchip/rk3576/rk3576_cm5/overlay/frameworks/base/core/res/res/values/cm5_desktop.xml",
       "mode": 436,
-      "sha256": "7febc9714ddd108ed21d7f6c37a4988151e203457848bbc4cab4186150bf07ea",
-      "baseline_sha256": null
+      "sha256": "150717303383646d484c5e413a73603b471801971685ba9f0bd970c13614987f",
+      "baseline_sha256": null,
+      "previous_sha256": [
+        "7febc9714ddd108ed21d7f6c37a4988151e203457848bbc4cab4186150bf07ea"
+      ]
     },
     {
       "path": "device/rockchip/rk3576/rk3576_cm5/rk3576_cm5.mk",
@@ -297,6 +303,60 @@
       "mode": 420,
       "sha256": "50da62a2ba35521d85ba96deef5ad301fac56cfd34413782eec62de8e78d378b",
       "baseline_sha256": "3041564075000614b6c61ef6a6890ffe7b45577ca324db61ffc7dbb554d0bed7"
+    },
+    {
+      "path": "device/rockchip/rk3576/rk3576_cm5/display/Android.bp",
+      "mode": 420,
+      "sha256": "4bb2dd112d52d648c4fdff679343866e6b7bb4bbb4487d5020d0a245acf3f56f",
+      "baseline_sha256": null
+    },
+    {
+      "path": "device/rockchip/rk3576/rk3576_cm5/display/AndroidManifest.xml",
+      "mode": 420,
+      "sha256": "fa852f0bfb4d06dcf52e48d4e95d2833abf8db824f6bf39e338f2902252cd2ff",
+      "baseline_sha256": null
+    },
+    {
+      "path": "device/rockchip/rk3576/rk3576_cm5/display/src/org/dshanpi/display/BootReceiver.java",
+      "mode": 420,
+      "sha256": "74c115a2437f27d197e7a23276352d4449b96c751afdea1ccfec458137223d4d",
+      "baseline_sha256": null
+    },
+    {
+      "path": "device/rockchip/rk3576/rk3576_cm5/display/src/org/dshanpi/display/DisplayApplication.java",
+      "mode": 420,
+      "sha256": "a88800b125f1bd35c65db562b95f076c8014f1e36303398495617c571c35ade3",
+      "baseline_sha256": null
+    },
+    {
+      "path": "device/rockchip/rk3576/rk3576_cm5/display/src/org/dshanpi/display/DisplayController.java",
+      "mode": 420,
+      "sha256": "ddfdf7465acd68408531035c9943a2297636454a6dd471d92a52ed1db18e4e32",
+      "baseline_sha256": null,
+      "previous_sha256": [
+        "2aba488b66cc5a59761274ccf45031bb774ecd6e99ca9d3b288574eb4181f1b1"
+      ]
+    },
+    {
+      "path": "device/rockchip/rk3576/rk3576_cm5/display/src/org/dshanpi/display/DisplayService.java",
+      "mode": 420,
+      "sha256": "22985455469d8b6721833a915320734fad5e7f52369b3d66f7e52af4de4843a0",
+      "baseline_sha256": null
+    },
+    {
+      "path": "device/rockchip/rk3576/rk3576_cm5/display/src/org/dshanpi/display/DisplaySettingsActivity.java",
+      "mode": 420,
+      "sha256": "497585c55face930468e4b3e6f7dec3b1965ded6bb33f22dc809dd4f31448e84",
+      "baseline_sha256": null,
+      "previous_sha256": [
+        "05338a41560ab86b66e694ac516d71e8a6e695a88897725bc7a8244638c910e6"
+      ]
+    },
+    {
+      "path": "device/rockchip/rk3576/rk3576_cm5/display/src/org/dshanpi/display/ExternalHomeActivity.java",
+      "mode": 420,
+      "sha256": "3dc264ce7b8b3c6883f470a9f5eb8f7cb485969a5d2d0535c69853f7864116ba",
+      "baseline_sha256": null
     }
   ]
 }

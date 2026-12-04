@@ -192,6 +192,9 @@ if (sdk / 'device/rockchip/rk3576/rk3576_cm5/desktop/Android.mk').is_file():
         ('system_ext', 'etc/cm5-desktop/preferences.xml'),
         ('system', 'etc/permissions/android.software.freeform_window_management.xml'),
     ]
+if (sdk / 'device/rockchip/rk3576/rk3576_cm5/display/Android.bp').is_file():
+    checks += [('system_ext', 'app/CM5Display/CM5Display.apk'),
+               ('system', 'framework/framework-res.apk')]
 for i, (partition, path) in enumerate(checks):
     dest = dump_dir / str(i)
     # The SDK's system.img contains the root filesystem and a /system directory.
