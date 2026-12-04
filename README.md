@@ -10,7 +10,7 @@ RK3576 CM5 核心板与官方底板的 Android 14 适配层，构建目标为 `r
 - 当前源码加入 GT911 复位极性修正、Smart Dock 1.15.0、首次启动桌面设置、自由窗口支持和显示器 EDID 模式选择。
 - Buildroot RKAIQ 已重新编译为 Android/Bionic 库，并配套重编译相机桥接库。m00 OV13850 的系统相机预览、4096×3072 拍照与返回预览已通过临时加载实测；新整包冷启动及其他摄像头仍待验收，见 [ISP 记录](docs/ISP.md)。
 - r3 摄像头整包已完成编译、103 项静态检查、80 项包内检查及本机 SHA256 校验，尚未刷机。文件信息见 [R3 发布记录](docs/RELEASE-r3.md)；历史版本见 [R2 记录](docs/RELEASE-r2.md)。
-- 后续多屏源码加入 CM5 显示设置、外屏独立桌面、按屏启动应用、每屏缩放及 20 秒确认恢复。HDMI 首选 2560×1440、独立应用任务、缩放与恢复已在 r0 样机增量验证；DP 和新整包冷启动仍待验收，见 [桌面说明](docs/DESKTOP.md)。
+- R4 加入 CM5 显示设置、外屏独立桌面、按屏启动应用、每屏缩放及 20 秒确认恢复。HDMI 首选 2560×1440、独立应用任务、缩放与恢复已在 r0 样机增量验证；整包通过 111 项静态检查与 82 项包内检查。DP 和新整包冷启动仍待验收，见 [R4 记录](docs/RELEASE-r4.md) 和 [桌面说明](docs/DESKTOP.md)。
 
 这是一份工程版适配，不能据此宣称所有外设、摄像头画质或 Windows 式多屏操作已经通过验收。
 
@@ -27,7 +27,7 @@ python3 /path/to/DshanPi-A1_CM5-Android14/apply-overlay.py /path/to/android-sdk 
 python3 /path/to/DshanPi-A1_CM5-Android14/apply-overlay.py /path/to/android-sdk
 cd /path/to/android-sdk
 CM5_BUILDROOT_RKAIQ=/path/to/BuildrootSDK/external/camera_engine_rkaiq/rkaiq \
-BUILD_NUMBER=cm5_20261204_r3 JOBS=8 BOARD_MODE=usb \
+BUILD_NUMBER=cm5_20261204_r4 JOBS=8 BOARD_MODE=usb \
     bash /path/to/DshanPi-A1_CM5-Android14/rebuild-cm5.sh
 ```
 

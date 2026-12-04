@@ -1,0 +1,36 @@
+{
+  "revision": "20261204-r4-display",
+  "generated_utc": "2026-12-04T13:43:47.532944+00:00",
+  "product": "rk3576_cm5-userdebug",
+  "build_number": "cm5_20261204_r4",
+  "source_repository": "https://github.com/dshanpi/DshanPi-A1_CM5-Android14",
+  "source_commit": "7b1e409212b851c61424d7c0f8105175a8315807",
+  "image": "update-cm5-android14-r4-display-20261204.img",
+  "bytes": 3391851139,
+  "sha256": "dfd0d0ae59f836b6addb5370d3deb0e620229e82c03446d52b923dbe856fecef",
+  "static_checks": 111,
+  "package_checks": 82,
+  "flash_guide": "https://wiki.dshanpi.org/docs/DshanPi-A1_CM5/QuickStart/FlashEMMC",
+  "changes": [
+    "R3 camera, radio and board integration retained",
+    "Platform-signed CM5 display settings and secondary home",
+    "EDID automatic mode and manual resolution/refresh selection",
+    "Independent desktop and display-targeted app launch",
+    "Per-connector density persistence with 20-second confirmation and recovery"
+  ],
+  "runtime_validation": {
+    "board_system": "r0 plus same-source app and temporary mount of exact R4 vendor framework overlay; full R4 image not flashed",
+    "HDMI": "2560x1440@60 preferred mode verified at DRM; 1920x1080@60 manual mode and timeout recovery verified",
+    "desktops": "Smart Dock internal HOME and CM5 HDMI HOME selected automatically after framework restart",
+    "app_launch": "Calculator launched by external grid stays external; internal activity unchanged",
+    "density": "HDMI 240->266 dpi while internal stays 160 dpi; confirm, timeout and process-restart recovery checked",
+    "selinux": "Enforcing"
+  },
+  "pending": [
+    "R4 flashing and cold boot / first-install acceptance",
+    "DP physical validation; user selected HDMI-only testing",
+    "Physical HDMI hotplug and multi-display input-method/long-duration acceptance",
+    "Windows-style monitor arrangement, seamless pointer crossing and cross-display window dragging",
+    "Remaining camera, wireless suspend and other peripheral acceptance documented in R3"
+  ]
+}
