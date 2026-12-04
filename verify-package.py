@@ -192,7 +192,10 @@ if (sdk / 'device/rockchip/rk3576/rk3576_cm5/desktop/Android.mk').is_file():
     ]
 for i, (partition, path) in enumerate(checks):
     dest = dump_dir / str(i)
-    run(['debugfs', '-R', f'dump /{path} {dest}', logical / f'{partition}.img'])
+    # The SDK's system.img contains the root filesystem and a /system directory.
+    # debugfs does not resolve the absolute /etc -> /system/etc symlink for us.
+    filesystem_path = f'system/{path}' if partition == 'system' else path
+    run(['debugfs', '-R', f'dump /{filesystem_path} {dest}', logical / f'{partition}.img'])
     same(f'filesystem {partition}/{path}', dest, out / partition / path)
 
 report = {'scope': 'static image validation; no board was flashed or functionally tested',
