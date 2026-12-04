@@ -182,6 +182,14 @@ vendor_paths.append(str(iq.relative_to(out / 'vendor')))
 vendor_paths += [str(f.relative_to(out / 'vendor')) for f in (out / 'vendor/etc/firmware').glob('*8800d80*') if f.is_file()]
 checks = [('vendor', path) for path in vendor_paths]
 checks += [('vendor_dlkm', f'lib/modules/{name}.ko') for name in ('aic8800_bsp', 'aic8800_btlpm', 'aic8800_fdrv')]
+if (sdk / 'device/rockchip/rk3576/rk3576_cm5/desktop/Android.mk').is_file():
+    checks += [
+        ('product', 'app/CM5SmartDock/CM5SmartDock.apk'),
+        ('system_ext', 'etc/init/init.cm5-desktop.rc'),
+        ('system_ext', 'bin/cm5-desktop-init.sh'),
+        ('system_ext', 'etc/cm5-desktop/preferences.xml'),
+        ('system', 'etc/permissions/android.software.freeform_window_management.xml'),
+    ]
 for i, (partition, path) in enumerate(checks):
     dest = dump_dir / str(i)
     run(['debugfs', '-R', f'dump /{path} {dest}', logical / f'{partition}.img'])

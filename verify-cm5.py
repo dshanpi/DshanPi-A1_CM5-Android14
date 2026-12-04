@@ -134,6 +134,21 @@ if a.installed_root:
     record('Android release', 'ro.build.version.release=14' in props, True)
     record('Android API', 'ro.build.version.sdk=34' in props, True)
     record('CM5 model property', '=DshanPi A1 CM5' in props, True)
+    desktop = product / 'desktop'
+    if (desktop / 'Android.mk').is_file():
+        for source, relative in (
+            ('SmartDock-1.15.0.apk', 'product/app/CM5SmartDock/CM5SmartDock.apk'),
+            ('init.cm5-desktop.rc', 'system_ext/etc/init/init.cm5-desktop.rc'),
+            ('cm5-desktop-init.sh', 'system_ext/bin/cm5-desktop-init.sh'),
+            ('preferences.xml', 'system_ext/etc/cm5-desktop/preferences.xml'),
+        ):
+            identical(f'installed desktop {source}', desktop / source, root / relative)
+        for prop in ('vendor.hwc.enable_display_configs=true',
+                     'persist.vendor.resolution.HDMI-A-1=Auto',
+                     'persist.vendor.resolution.DP-1=Auto'):
+            record(f'desktop display property {prop}', prop in props.splitlines(), True)
+        record('freeform feature installed',
+               (root / 'system/etc/permissions/android.software.freeform_window_management.xml').is_file(), True)
 
 a.output.parent.mkdir(parents=True, exist_ok=True)
 a.output.write_text(json.dumps({'scope': 'static only; hardware untested', 'dtb': str(a.dtb),
