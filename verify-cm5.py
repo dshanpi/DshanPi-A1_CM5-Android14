@@ -147,8 +147,9 @@ if a.installed_root:
                      'persist.vendor.resolution.HDMI-A-1=Auto',
                      'persist.vendor.resolution.DP-1=Auto'):
             record(f'desktop display property {prop}', prop in props.splitlines(), True)
-        record('freeform feature installed',
-               (root / 'system/etc/permissions/android.software.freeform_window_management.xml').is_file(), True)
+        identical('freeform feature installed',
+                  a.sdk / 'frameworks/native/data/etc/android.software.freeform_window_management.xml',
+                  root / 'system/etc/permissions/android.software.freeform_window_management.xml')
 
 a.output.parent.mkdir(parents=True, exist_ok=True)
 a.output.write_text(json.dumps({'scope': 'static only; hardware untested', 'dtb': str(a.dtb),

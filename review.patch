@@ -3654,9 +3654,12 @@ Binary file device/rockchip/rk3576/rk3576_cm5/desktop/SmartDock-1.15.0.apk: see 
 +am start --user 0 -a android.intent.action.MAIN -c android.intent.category.HOME
 --- /dev/null
 +++ b/device/rockchip/rk3576/rk3576_cm5/desktop/desktop.mk
-@@ -0,0 +1,16 @@
+@@ -0,0 +1,19 @@
 +# CM5-specific integration, without changing other RK3576 products.
-+PRODUCT_PACKAGES += CM5SmartDock android.software.freeform_window_management.xml
++PRODUCT_PACKAGES += CM5SmartDock
++# This SDK ships the XML without a matching prebuilt module.
++PRODUCT_COPY_FILES += \
++    frameworks/native/data/etc/android.software.freeform_window_management.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/android.software.freeform_window_management.xml
 +DEVICE_PACKAGE_OVERLAYS += $(LOCAL_PATH)/overlay
 +
 +# Expose EDID modes and choose the monitor's preferred timing on a clean install.

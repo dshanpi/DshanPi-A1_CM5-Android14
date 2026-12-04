@@ -1,5 +1,8 @@
 # CM5-specific integration, without changing other RK3576 products.
-PRODUCT_PACKAGES += CM5SmartDock android.software.freeform_window_management.xml
+PRODUCT_PACKAGES += CM5SmartDock
+# This SDK ships the XML without a matching prebuilt module.
+PRODUCT_COPY_FILES += \
+    frameworks/native/data/etc/android.software.freeform_window_management.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/android.software.freeform_window_management.xml
 DEVICE_PACKAGE_OVERLAYS += $(LOCAL_PATH)/overlay
 
 # Expose EDID modes and choose the monitor's preferred timing on a clean install.
