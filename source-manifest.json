@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-04T13:38:12.948258+00:00",
+  "generated_utc": "2026-12-14T04:04:30.863455+00:00",
   "product": "rk3576_cm5-userdebug",
   "sdk_baselines": {
     "kernel-6.1": "f86c4ed133aa76c46110bfba546107b79577a2be",
@@ -52,8 +52,11 @@
     {
       "path": "kernel-6.1/arch/arm64/boot/dts/rockchip/rk3576-dshanpi-cm5-android.dts",
       "mode": 436,
-      "sha256": "6b5b9226c8c7f89152f4e19253f6bd738e3dc097e3b40b7b1076866795d869a7",
-      "baseline_sha256": null
+      "sha256": "4a345e442a78bed2a09f457ae8ef875886085c6c3c1ad4e67a4a65ced8455038",
+      "baseline_sha256": null,
+      "previous_sha256": [
+        "6b5b9226c8c7f89152f4e19253f6bd738e3dc097e3b40b7b1076866795d869a7"
+      ]
     },
     {
       "path": "kernel-6.1/arch/arm64/boot/dts/rockchip/rk3576-dshanpi-cm5-pcie1-android.dts",

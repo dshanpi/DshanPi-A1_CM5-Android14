@@ -183,6 +183,9 @@ if (sdk / 'device/rockchip/rk3576/rk3576_cm5/isp/Android.bp').is_file():
     vendor_paths += ['lib64/librkaiq.so', 'lib64/librkisp.so']
 vendor_paths += [str(f.relative_to(out / 'vendor')) for f in (out / 'vendor/etc/firmware').glob('*8800d80*') if f.is_file()]
 checks = [('vendor', path) for path in vendor_paths]
+checks += [('system', 'build.prop'), ('vendor', 'build.prop')]
+checks += [(part, 'etc/build.prop') for part in
+           ('product', 'system_ext', 'odm', 'vendor_dlkm', 'system_dlkm', 'odm_dlkm')]
 checks += [('vendor_dlkm', f'lib/modules/{name}.ko') for name in ('aic8800_bsp', 'aic8800_btlpm', 'aic8800_fdrv')]
 if (sdk / 'device/rockchip/rk3576/rk3576_cm5/desktop/Android.mk').is_file():
     checks += [

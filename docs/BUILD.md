@@ -6,7 +6,7 @@
 2. 查看 `baseline-commits.txt` 与 `source-manifest.json`。运行 `apply-overlay.py SDK --check`，确认适配文件的原始哈希匹配。
 3. 运行 `apply-overlay.py SDK`。它先检查所有文件，再备份将被替换的内容到 `SDK/out/cm5-overlay-backups/`；遇到不匹配的本地修改会停止。已应用的同版文件可重复检查。
 4. 安装主机 `cmake`、`ninja-build`、`patch`，取得匹配版本的 Buildroot RKAIQ 源码及算法静态库。设置 `CM5_BUILDROOT_RKAIQ=/path/to/BuildrootSDK/external/camera_engine_rkaiq/rkaiq`。脚本将校验 `tools/isp/input-manifest.json` 中 2287 个输入文件；厂商算法库需从配套 SDK 获取。
-5. 在 SDK 根目录运行 `CM5_BUILDROOT_RKAIQ="$CM5_BUILDROOT_RKAIQ" BUILD_NUMBER=cm5_20261204_r3 JOBS=8 BOARD_MODE=usb bash /path/to/repo/rebuild-cm5.sh`。
+5. 在 SDK 根目录运行 `CM5_BUILDROOT_RKAIQ="$CM5_BUILDROOT_RKAIQ" BUILD_NUMBER=cm5_20261214_r5 JOBS=8 BOARD_MODE=usb bash /path/to/repo/rebuild-cm5.sh`。
 6. 运行下列校验，保存输出与最终镜像 SHA256。
 
 ```bash
@@ -22,7 +22,9 @@ sha256sum rockdev/Image-rk3576_cm5/update.img
 
 `package-cm5.sh` 将 sparse super 展开成 raw super 再封装 RK3576 固件，并校验分区容量。该选择避免烧录器依赖 sparse 展开能力，不代表已经定位 Lynx Imager 的具体错误。
 
-官方 RKDevTool 3.32「升级固件」已用于 r0 启动验证。新镜像仍需重新刷机验收。使用正确的 CM5 Loader 和整包；不要混用 Buildroot 的分区表或 boot 镜像。
+烧写请参照 [官方 eMMC 烧写教程](https://wiki.dshanpi.org/docs/DshanPi-A1_CM5/QuickStart/FlashEMMC)。官方 RKDevTool 3.32「升级固件」已用于 r0 启动验证。新镜像仍需重新刷机验收。使用正确的 CM5 Loader 和整包，不要混用 Buildroot 的分区表或 boot 镜像。
+
+SDK 增量构建可能沿用旧的 `build.prop`。R5 构建脚本仅在编号不匹配时清理产品输出目录中相关的生成文件，交给原生构建规则重建。校验会检查系统显示编号、各分区的增量编号和指纹，并比对 super 内 8 个逻辑分区的属性文件。旧版镜像请按 SHA256 区分。
 
 `BOARD_MODE=pcie1` 是另一份硬件复用配置，需要相应硬件改动，并禁用冲突的 USB1 和用户 LED。它不是可以同时打开所有接口的软件开关。
 

@@ -3,11 +3,11 @@
 | 项目 | 源码/配置状态 | 实际验收状态 |
 |---|---|---|
 | RK3576、8 GiB RAM、64 GB eMMC 样机 | Android 14 产品、U-Boot、内核、动态分区 | r0 官方整包刷入并完成启动 |
-| DSI 1024×768、HDMI | 显示拓扑、面板、HWC 配置 | r0 两屏有输出；r2 EDID 自动模式待刷机验证 |
+| DSI 1024×768、HDMI | 显示拓扑、面板、HWC 配置 | R4 组件在 r0 实测 HDMI 2560×1440 @ 60 Hz、独立桌面和缩放，整包冷启动和拔插待验收 |
 | DP | 设备树、显示配置 | 未接显示器验证 |
 | GT911 | 已修正复位 GPIO 极性 | 新内核触摸交互待验收 |
 | OV13850 三摄 | 三路设备树、HAL profiles、Buildroot ISP39 IQ 与 Bionic 引擎 | m00 已在系统相机预览出图；新整包、m01/m02、多路并发及画质仍需验收，见 [ISP 记录](ISP.md) |
-| AIC8800D80 Wi-Fi / Bluetooth | 驱动、固件、UART7 与 BSP 启动配置 | 深度休眠后失效；手动 SDIO 恢复后 Wi-Fi 联网及蓝牙 ON；配对、吞吐、稳定性待验收，见 [无线故障记录](RADIO.md) |
+| AIC8800D80 Wi-Fi / Bluetooth | R5 增加使能、SDIO 与 UART7 所在域的休眠引脚保持 | r0 深度休眠后失效，手动恢复后 Wi-Fi 联网及蓝牙 ON。R5 唤醒、配对、吞吐与功耗待验收，见 [无线故障记录](RADIO.md) |
 | 双网口 | CM5 PHY ID 与双 MAC 配置 | Android 双口传输及稳定性待验收 |
 | 扬声器/耳机/麦克风 | CM5 音频路由 | 听音与实际收音待验收 |
 | NVMe、USB、TF、RTC、风扇、LED | 对应板级配置 | Android 整包逐项功能及休眠唤醒待验收 |

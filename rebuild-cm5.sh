@@ -18,9 +18,33 @@ ln -sfn "$SDK/prebuilts/build-tools/linux-x86/bin/py3-cmd" "$HOST_BIN/python"
 ln -sfn "$SDK/prebuilts/build-tools/linux-x86/bin/py2-cmd" "$HOST_BIN/python2"
 export PATH="$HOST_BIN:$SDK/prebuilts/clang/host/linux-x86/clang-r487747c/bin:$PATH"
 export LC_ALL=C.UTF-8
-export BUILD_NUMBER="${BUILD_NUMBER:-cm5_20261204_r3}"
+export BUILD_NUMBER="${BUILD_NUMBER:-cm5_20261214_r5}"
 source build/envsetup.sh >/dev/null
 lunch rk3576_cm5-userdebug
+
+# Kati treats build_number.txt as order-only. Invalidate just the generated
+# properties if a previous incremental build used a different build number.
+python3 - "$OUT" "$BUILD_NUMBER" <<'PY'
+from pathlib import Path
+import re, sys
+out = Path(sys.argv[1]).resolve()
+if out.name != 'rk3576_cm5':
+    raise SystemExit('Unexpected CM5 output directory: ' + str(out))
+props = [out / 'system/build.prop', out / 'vendor/build.prop',
+         out / 'ramdisk/system/etc/ramdisk/build.prop',
+         out / 'obj/PACKAGING/system_build_prop_intermediates/buildinfo.prop']
+props += [out / name / 'etc/build.prop' for name in
+          ('product', 'system_ext', 'odm', 'vendor_dlkm', 'system_dlkm', 'odm_dlkm')]
+for p in props:
+    if not p.is_file():
+        continue
+    if p.is_symlink() or not p.resolve().is_relative_to(out):
+        raise SystemExit('Unexpected generated property path: ' + str(p))
+    versions = re.findall(r'^ro\.(?:\w+\.)?build\.version\.incremental=(.+)$', p.read_text(), re.M)
+    if versions and any(v != sys.argv[2] for v in versions):
+        print('Regenerating', p.relative_to(out))
+        p.unlink()
+PY
 
 (
     cd u-boot

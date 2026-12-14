@@ -59,6 +59,16 @@ record('touch IRQ GPIO', get(node('gt911_cm5'), 'irq-gpios', 'u'), [phandle('gpi
 record('HDMI does not drive SDIO D2', get(node('hdmi'), 'enable-gpios', default='absent'), 'absent')
 record('SD power rail', get(node('sdmmc'), 'vmmc-supply', 'u'), [phandle('vcc_sdcard_pwr')])
 record('SDIO stale clock removed', get(node('sdio_pwrseq'), 'clocks', default='absent'), 'absent')
+record('Rockchip suspend enabled', status('rockchip_suspend'), 'okay')
+record('CM5 VCCIO2/3/4 suspend retention', get(node('rockchip_suspend'), 'rockchip,sleep-io-ret-config', 'u'), [0x1c])
+record('SDIO keep power', get(node('sdio'), 'keep-power-in-suspend', 'u'), [])
+record('SDIO power sequence', get(node('sdio'), 'mmc-pwrseq', 'u'), [phandle('sdio_pwrseq')])
+record('SDIO M1 bus', get(node('sdio'), 'pinctrl-0', 'u'),
+       [phandle(label) for label in ('sdmmc1m1_bus4', 'sdmmc1m1_clk', 'sdmmc1m1_cmd')])
+record('WLAN enable', get(node('wireless_wlan'), 'WIFI,poweren_gpio', 'u'), [phandle('gpio4'), 8, 0])
+record('WLAN reset', get(node('sdio_pwrseq'), 'reset-gpios', 'u'), [phandle('gpio4'), 8, 1])
+record('Bluetooth enable', get(node('wireless_bluetooth'), 'BT,reset_gpio', 'u'), [phandle('gpio4'), 10, 0])
+record('SDIO supply retained', get(node('vcc_3v3_s3') + '/regulator-state-mem', 'regulator-on-in-suspend', 'u'), [])
 for label in ('rgmii_phy0', 'rgmii_phy1'):
     record(f'{label} delay', get(node(label), 'rx-internal-delay-ps', 'u'), [1900])
 record('PCIe1 mode', status('pcie1'), 'okay' if a.mode == 'pcie1' else 'disabled')
@@ -70,7 +80,7 @@ else:
     record('user LED GPIO', get(node('cm5_user_led'), 'gpios', 'u'), [phandle('gpio4'), 23, 0])
 
 cfg = (a.sdk / 'kernel-6.1/.config').read_text()
-for symbol in ('CM5_YT8521_PHY', 'TOUCHSCREEN_GOODIX', 'SENSORS_PWM_FAN', 'VIDEO_OV13850',
+for symbol in ('ROCKCHIP_SUSPEND_MODE', 'CM5_YT8521_PHY', 'TOUCHSCREEN_GOODIX', 'SENSORS_PWM_FAN', 'VIDEO_OV13850',
                'SND_SOC_ES8323', 'RTC_DRV_PCF8563', 'LEDS_GPIO', 'BLK_DEV_NVME',
                'GPIO_SYSFS', 'I2C_CHARDEV', 'SPI_SPIDEV', 'SECURITY_SELINUX'):
     record(f'CONFIG_{symbol}', f'CONFIG_{symbol}=y\n' in cfg, True)
@@ -142,6 +152,22 @@ if a.installed_root:
     record('Android release', 'ro.build.version.release=14' in props, True)
     record('Android API', 'ro.build.version.sdk=34' in props, True)
     record('CM5 model property', '=DshanPi A1 CM5' in props, True)
+    build = (a.sdk / 'out/soong/build_number.txt').read_text().strip()
+    if os.environ.get('BUILD_NUMBER'):
+        record('requested build number', build, os.environ['BUILD_NUMBER'])
+    record('Android build number', f'ro.build.version.incremental={build}' in props.splitlines(), True)
+    record('Android display ID', any(line.startswith('ro.build.display.id=') and build in line.split()
+                                     for line in props.splitlines()), True)
+    fingerprint = (root / 'build_fingerprint.txt').read_text().strip()
+    record('fingerprint includes build number', f'/{build}:' in fingerprint, True)
+    for part in ('system', 'vendor', 'product', 'system_ext', 'odm', 'vendor_dlkm',
+                 'system_dlkm', 'odm_dlkm', 'bootimage'):
+        path = root / part / ('build.prop' if part in ('system', 'vendor') else 'etc/build.prop')
+        if part == 'bootimage':
+            path = root / 'ramdisk/system/etc/ramdisk/build.prop'
+        lines = path.read_text().splitlines()
+        record(f'{part} build number', f'ro.{part}.build.version.incremental={build}' in lines, True)
+        record(f'{part} fingerprint', f'ro.{part}.build.fingerprint={fingerprint}' in lines, True)
     desktop = product / 'desktop'
     if (desktop / 'Android.mk').is_file():
         for source, relative in (

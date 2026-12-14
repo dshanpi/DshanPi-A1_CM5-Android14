@@ -2137,7 +2137,7 @@
 +};
 --- /dev/null
 +++ b/kernel-6.1/arch/arm64/boot/dts/rockchip/rk3576-dshanpi-cm5-android.dts
-@@ -0,0 +1,161 @@
+@@ -0,0 +1,172 @@
 +// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
 +/*
 + * Copyright (c) 2024 Rockchip Electronics Co., Ltd.
@@ -2262,6 +2262,17 @@
 +&sdio_pwrseq {
 +    /delete-property/ clocks;
 +    /delete-property/ clock-names;
++};
++
++/* CM5 schematic sheets 15, 16 and 23. GPIO4_B0/B2 gate WLAN/BT
++ * (VCCIO2). SDMMC1_M1 and UART7_M0 use GPIO2 (VCCIO4).
++ * Keep the inherited VCCIO3 retention as well. KEEP_POWER on
++ * the MMC host alone does not retain the module's enable pins.
++ */
++&rockchip_suspend {
++    rockchip,sleep-io-ret-config = <(RKPM_VCCIO2_RET_EN |
++                                    RKPM_VCCIO3_RET_EN |
++                                    RKPM_VCCIO4_RET_EN)>;
 +};
 +
 +/* Carrier schematic page 11: U11 PCF8563, fan PWM2_CH5_M0, LED5 GPIO4_C7.
