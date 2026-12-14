@@ -1,0 +1,31 @@
+{
+  "revision": "20261214-r5-radio",
+  "generated_utc": "2026-12-14T04:24:59.824027+00:00",
+  "product": "rk3576_cm5-userdebug",
+  "board_mode": "usb",
+  "build_number": "cm5_20261214_r5",
+  "source_repository": "https://github.com/dshanpi/DshanPi-A1_CM5-Android14",
+  "source_commit": "7d6fe0e8b15c8d023bf64b7be52cc634e99ca17c",
+  "image": "update-cm5-android14-r5-radio-20261214.img",
+  "bytes": 3391851139,
+  "sha256": "48efd6bf44e4d6983f18cba88dabf34fa0566d66228ed37e33901afecbc7c616",
+  "static_checks": 143,
+  "package_checks": 90,
+  "dtb_sha256": "53e8a4b6536bc0434379d8eb59a976f73f92327a4808f2d571ce6de3b0e0800e",
+  "r4_dtb_sha256": "8a6d61fceb8bdcd9fa015c91db8de00a9907df223e4c2db21d2ab617f88b2d74",
+  "flash_guide": "https://wiki.dshanpi.org/docs/DshanPi-A1_CM5/QuickStart/FlashEMMC",
+  "changes": [
+    "Retain VCCIO2 and VCCIO4 in addition to VCCIO3 across suspend",
+    "Rebuild and check incremental build properties across partitions"
+  ],
+  "validation": [
+    "Decompiled USB DTB differs from R4 only in the retention mask (0x08 to 0x1c)",
+    "Kernel Image and three AIC modules match the R4 SDK artifacts",
+    "Build properties in all eight super partitions match verified output"
+  ],
+  "pending": [
+    "Full-image flashing and cold boot",
+    "Deep suspend/wake with WLAN and Bluetooth active, pairing, audio and power",
+    "HDMI hotplug, DP, Ethernet, remaining camera and peripheral checks"
+  ]
+}
